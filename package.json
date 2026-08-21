@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "python3 -m http.server 5173 --directory frontend",
+    "build": "echo 'static frontend, no build step'",
+    "preview": "python3 -m http.server 4173 --directory frontend",
     "lint": "echo 'frontend linter not configured yet (Faz 6)'"
   }
 }
