@@ -1,0 +1,25 @@
+# Build artifacts
+/target/
+/build/
+*.o
+*.obj
+*.a
+*.so
+*.dylib
+
+# Dependencies
+node_modules/
+/vcpkg/
+
+# Frontend build output (Tauri distDir)
+frontend/dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local secrets (must never exist — no persistence policy)
+*.env
+*.key
+*.pem
