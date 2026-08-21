@@ -6,6 +6,10 @@
   "permissions": [
     "core:default",
     "core:window:allow-show",
-    "core:window:allow-hide"
+    "core:window:allow-hide",
+    "cyber-finance-terminal:allow-start-engine",
+    "cyber-finance-terminal:allow-stop-engine",
+    "cyber-finance-terminal:allow-get-snapshot",
+    "cyber-finance-terminal:allow-get-history"
   ]
 }
