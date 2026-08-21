@@ -1,0 +1,22 @@
+id: com.mygold.cyberfinance
+runtime: org.freedesktop.Platform
+runtime-version: "23.08"
+sdk: org.freedesktop.Sdk
+command: cyber-finance-terminal
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=x11
+  - --device=dri
+  - --filesystem=home:ro
+modules:
+  - name: cyber-finance-terminal
+    buildsystem: simple
+    build-options:
+      env:
+        CARGO_HOME: /run/build/cyber-finance-terminal/cargo
+    build-commands:
+      - cargo tauri build --bundles flatpak --release
+    sources:
+      - type: dir
+        path: ..
