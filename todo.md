@@ -31,24 +31,24 @@
 - [x] **Görev 3.5** Provider whitelist + `asset_id` doğrulama (BTC, USD_TRY, GRAM_ALTIN, BIST100). → `feat(cpp): add asset whitelist validation`
 
 ## FAZ 4 — RAM Cache & Data Engine
-- [ ] **Görev 4.1** `core::RAMCache`: ring-buffer (sadece RAM), varlık başına son N tick. → `feat(cpp): implement ram-only ring buffer cache`
-- [ ] **Görev 4.2** `core::DataEngine`: provider poll orkestrasyonu + ping ölçümü. → `feat(cpp): implement data engine orchestration`
-- [ ] **Görev 4.3** Bağlantı durumu makinesi (OK/DEGRADED/DOWN) + `NO_CONNECTION` sinyali. → `feat(cpp): add connection state machine`
-- [ ] **Görev 4.4** Unit test: RAMCache'in diske yazmadığını ve tick sırasını doğrula. → `test(cpp): verify ramcache no-persistence`
+- [x] **Görev 4.1** `core::RAMCache`: ring-buffer (sadece RAM), varlık başına son N tick. → `feat(cpp): implement ram-only ring buffer cache`
+- [x] **Görev 4.2** `core::DataEngine`: provider poll orkestrasyonu + ping ölçümü. → `feat(cpp): implement data engine orchestration`
+- [x] **Görev 4.3** Bağlantı durumu makinesi (OK/DEGRADED/DOWN) + `NO_CONNECTION` sinyali. → `feat(cpp): add connection state machine`
+- [x] **Görev 4.4** Unit test: RAMCache'in diske yazmadığını ve tick sırasını doğrula. → `test(cpp): verify ramcache no-persistence`
 
 ## FAZ 5 — Tauri + cxx Köprüsü
-- [ ] **Görev 5.1** `src-tauri/build.rs`: CMake ile `libcore.a` derle ve statik link. → `build(tauri): link cpp core static lib`
-- [ ] **Görev 5.2** `cxx_bridge.rs`: C++ fonksiyon yüzeyini Rust'a aç (start/stop/get_snapshot). → `feat(tauri): expose cpp core via cxx bridge`
-- [ ] **Görev 5.3** Arka plan thread: `DataEngine` döngüsü, `emit("tick", json)` ile JS'e yayın. → `feat(tauri): run engine loop and emit tick events`
-- [ ] **Görev 5.4** Tauri komutları: `start_engine`, `stop_engine`, `get_snapshot`, `get_history`. → `feat(tauri): add ipc commands`
-- [ ] **Görev 5.5** Capability/izin: sadece gerekli komut/event; CSP sıkı (CDN kapalı). → `security(tauri): harden capabilities and csp`
+- [x] **Görev 5.1** `src-tauri/build.rs`: CMake ile `libcore.a` derle ve statik link. → `build(tauri): link cpp core static lib`
+- [x] **Görev 5.2** `cxx_bridge.rs`: C++ fonksiyon yüzeyini Rust'a aç (start/stop/get_snapshot). → `feat(tauri): expose cpp core via cxx bridge`
+- [x] **Görev 5.3** Arka plan thread: `DataEngine` döngüsü, `emit("tick", json)` ile JS'e yayın. → `feat(tauri): run engine loop and emit tick events`
+- [x] **Görev 5.4** Tauri komutları: `start_engine`, `stop_engine`, `get_snapshot`, `get_history`. → `feat(tauri): add ipc commands`
+- [x] **Görev 5.5** Capability/izin: sadece gerekli komut/event; CSP sıkı (CDN kapalı). → `security(tauri): harden capabilities and csp`
 
 ## FAZ 6 — Frontend İskelet (HTML/CSS Tema)
-- [ ] **Görev 6.1** `index.html` SPA iskeleti: grid + modal + durum çubuğu. → `feat(frontend): scaffold spa layout`
-- [ ] **Görev 6.2** `theme.css`: tasarım token'ları (`--bg`, `--neon`, `--deep`, font). → `style(frontend): define cyberpunk theme tokens`
-- [ ] **Görev 6.3** `layout.css`: responsive neon grid; `backdrop-filter: blur` cam kartlar. → `style(frontend): build glassmorphism grid`
-- [ ] **Görev 6.4** `components.css`: kart, modal, trend bar, durum çubuğu stilleri + neon glow. → `style(frontend): style cards modal and bars`
-- [ ] **Görev 6.5** GSAP & Chart.js kütüphanelerini **local** bundle et (CDN yasak). → `build(frontend): vendor gsap and chart libs locally`
+- [x] **Görev 6.1** `index.html` SPA iskeleti: grid + modal + durum çubuğu. → `feat(frontend): scaffold spa layout`
+- [x] **Görev 6.2** `theme.css`: tasarım token'ları (`--bg`, `--neon`, `--deep`, font). → `style(frontend): define cyberpunk theme tokens`
+- [x] **Görev 6.3** `layout.css`: responsive neon grid; `backdrop-filter: blur` cam kartlar. → `style(frontend): build glassmorphism grid`
+- [x] **Görev 6.4** `components.css`: kart, modal, trend bar, durum çubuğu stilleri + neon glow. → `style(frontend): style cards modal and bars`
+- [x] **Görev 6.5** GSAP & Chart.js kütüphanelerini **local** bundle et (CDN yasak). → `build(frontend): vendor gsap and chart libs locally`
 
 ## FAZ 7 — Frontend JS: IPC, UI, Durum Makinesi
 - [ ] **Görev 7.1** `ipc.js`: Tauri `invoke`/`listen` sarmalayıcı. → `feat(frontend): add tauri ipc wrapper`
@@ -87,5 +87,5 @@
 ---
 
 ## İlerleme Özeti
-- Tamamlanan faz: 4 / 13 (Faz 0, 1, 2, 3)
+- Tamamlanan faz: 7 / 13 (Faz 0, 1, 2, 3, 4, 5, 6)
 - Her görev commit sonrası kutucuk işaretlenir. Büyük fazlar bittikçe `docs: update todo progress` ile özet commit'i atılabilir.
