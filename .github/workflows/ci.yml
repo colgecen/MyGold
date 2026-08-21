@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, build, ctest, static analysis)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libssl-dev libcurl4-openssl-dev nlohmann-json3-dev librsvg2-dev cmake pkg-config build-essential patchelf clang clang-tidy cppcheck
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ hashFiles('src-tauri/Cargo.toml') }}
+          restore-keys: cargo-
+
+      # CI uses system dev packages for portability. Local dev follows
+      # docs/fedora-setup.md (vcpkg + Fedora system packages).
+      - name: cargo fmt
+        working-directory: src-tauri
+        run: cargo fmt --all -- --check
+
+      - name: cargo clippy
+        working-directory: src-tauri
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: cargo build
+        working-directory: src-tauri
+        run: cargo build
+
+      - name: C++ tests (ctest)
+        run: |
+          cd src-cpp
+          cmake -B build -S . -DBUILD_TESTS=ON -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+      - name: cppcheck
+        run: cppcheck --enable=all --error-exitcode=1 --suppress=missingIncludeSystem --inline-suppr src-cpp/src
+
+      - name: clang-tidy
+        continue-on-error: true
+        run: clang-tidy -p src-cpp/build $(find src-cpp/src -name '*.cpp')
+
+  frontend:
+    name: Frontend (syntax + RAM-only check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: JS syntax check
+        run: |
+          for f in frontend/js/*.js; do
+            node --check "$f" && echo "OK $f"
+          done
+
+      - name: RAM-only static check (security.md section 1)
+        run: |
+          if grep -rnE "ofstream|fs::write|localStorage|IndexedDB|sqlite" src-cpp src-tauri frontend; then
+            echo "::error::Persistence API usage detected (security.md section 1)"
+            exit 1
+          fi
+          echo "No persistence APIs found."
