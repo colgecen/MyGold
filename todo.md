@@ -7,28 +7,28 @@
 ---
 
 ## FAZ 0 — Repo & Proje İskeleti
-- [ ] **Görev 0.1** Git reposunu başlat, `.gitignore` ekle (target/, build/, node_modules, Cargo.lock dışı temel). → `chore: initialize repository with .gitignore`
-- [ ] **Görev 0.2** Kök dizin yapısını oluştur: `src-cpp/`, `src-tauri/`, `frontend/`, `docs/`, `package.json` iskeleti. → `chore: scaffold project directory layout`
-- [ ] **Görev 0.3** `README.md` yaz (proje tanıtımı, kuruluma yönlendirme). → `docs: add project README`
+- [x] **Görev 0.1** Git reposunu başlat, `.gitignore` ekle (target/, build/, node_modules, Cargo.lock dışı temel). → `chore: initialize repository with .gitignore`
+- [x] **Görev 0.2** Kök dizin yapısını oluştur: `src-cpp/`, `src-tauri/`, `frontend/`, `docs/`, `package.json` iskeleti. → `chore: scaffold project directory layout`
+- [x] **Görev 0.3** `README.md` yaz (proje tanıtımı, kuruluma yönlendirme). → `docs: add project README`
 
 ## FAZ 1 — Fedora Ortam Kurulumu & Tauri + C++ Temeli
-- [ ] **Görev 1.1** Fedora'ya Tauri ön gereksinimlerini kur (rust, webkit2gtk, libsoup, openssl, pkgconf). → `chore: document fedora tauri prerequisites`
-- [ ] **Görev 1.2** `vcpkg` kurulumu ve `vcpkg.json` (curl, nlohmann-json) tanımı. → `build: add vcpkg manifest for cpp deps`
-- [ ] **Görev 1.3** `src-cpp/CMakeLists.txt` iskeleti (C++20, libcore statik kütüphane hedefi). → `build: add cmake skeleton for core`
-- [ ] **Görev 1.4** `src-tauri/` Tauri kabuğunu `tauri init` ile oluştur, `tauri.conf.json` temel ayarları. → `build: initialize tauri shell`
+- [x] **Görev 1.1** Fedora'ya Tauri ön gereksinimlerini kur (rust, webkit2gtk, libsoup, openssl, pkgconf). → `chore: document fedora tauri prerequisites`
+- [x] **Görev 1.2** `vcpkg` kurulumu ve `vcpkg.json` (curl, nlohmann-json) tanımı. → `build: add vcpkg manifest for cpp deps`
+- [x] **Görev 1.3** `src-cpp/CMakeLists.txt` iskeleti (C++20, libcore statik kütüphane hedefi). → `build: add cmake skeleton for core`
+- [x] **Görev 1.4** `src-tauri/` Tauri kabuğunu `tauri init` ile oluştur, `tauri.conf.json` temel ayarları. → `build: initialize tauri shell`
 
 ## FAZ 2 — C++ Çekirdek: Ağ & JSON
-- [ ] **Görev 2.1** `net::HttpClient` (libcurl sarmalayıcı): HTTPS GET, timeout, retry, bağlantı durumu. → `feat(cpp): add libcurl-based HttpClient`
-- [ ] **Görev 2.2** `util::Json` (nlohmann/json sarmalayıcı) + güvenli parse (try/catch). → `feat(cpp): add safe json parse helper`
-- [ ] **Görev 2.3** `util::Logger` (sadece stderr, RAM-only; dosyaya YAZMAZ). → `feat(cpp): add stderr-only logger`
-- [ ] **Görev 2.4** `core::Asset` ve `Tick`/`AssetSnapshot` veri yapıları. → `feat(cpp): define asset and tick data models`
+- [x] **Görev 2.1** `net::HttpClient` (libcurl sarmalayıcı): HTTPS GET, timeout, retry, bağlantı durumu. → `feat(cpp): add libcurl-based HttpClient`
+- [x] **Görev 2.2** `util::Json` (nlohmann/json sarmalayıcı) + güvenli parse (try/catch). → `feat(cpp): add safe json parse helper`
+- [x] **Görev 2.3** `util::Logger` (sadece stderr, RAM-only; dosyaya YAZMAZ). → `feat(cpp): add stderr-only logger`
+- [x] **Görev 2.4** `core::Asset` ve `Tick`/`AssetSnapshot` veri yapıları. → `feat(cpp): define asset and tick data models`
 
 ## FAZ 3 — Provider'lar (Veri Kaynakları)
-- [ ] **Görev 3.1** `providers::IPriceProvider` soyut arayüz (asset_id, fetch, ping). → `feat(cpp): define IPriceProvider interface`
-- [ ] **Görev 3.2** `BinanceProvider`: BTC/USDT spot fiyat + 24s değişim (REST). → `feat(cpp): implement binance price provider`
-- [ ] **Görev 3.3** `TcmbProvider`: USD/TRY ve Gram Altın kur endpoint'i (XML/JSON parse). → `feat(cpp): implement tcmb forex/gold provider`
-- [ ] **Görev 3.4** `BistProvider`: BIST100 endeks değeri (uygun public endpoint). → `feat(cpp): implement bist100 provider`
-- [ ] **Görev 3.5** Provider whitelist + `asset_id` doğrulama (BTC, USD_TRY, GRAM_ALTIN, BIST100). → `feat(cpp): add asset whitelist validation`
+- [x] **Görev 3.1** `providers::IPriceProvider` soyut arayüz (asset_id, fetch, ping). → `feat(cpp): define IPriceProvider interface`
+- [x] **Görev 3.2** `BinanceProvider`: BTC/USDT spot fiyat + 24s değişim (REST). → `feat(cpp): implement binance price provider`
+- [x] **Görev 3.3** `TcmbProvider`: USD/TRY ve Gram Altın kur endpoint'i (XML/JSON parse). → `feat(cpp): implement tcmb forex/gold provider`
+- [x] **Görev 3.4** `BistProvider`: BIST100 endeks değeri (uygun public endpoint). → `feat(cpp): implement bist100 provider`
+- [x] **Görev 3.5** Provider whitelist + `asset_id` doğrulama (BTC, USD_TRY, GRAM_ALTIN, BIST100). → `feat(cpp): add asset whitelist validation`
 
 ## FAZ 4 — RAM Cache & Data Engine
 - [ ] **Görev 4.1** `core::RAMCache`: ring-buffer (sadece RAM), varlık başına son N tick. → `feat(cpp): implement ram-only ring buffer cache`
@@ -87,5 +87,5 @@
 ---
 
 ## İlerleme Özeti
-- Tamamlanan faz: — / 13
+- Tamamlanan faz: 4 / 13 (Faz 0, 1, 2, 3)
 - Her görev commit sonrası kutucuk işaretlenir. Büyük fazlar bittikçe `docs: update todo progress` ile özet commit'i atılabilir.
