@@ -47,4 +47,5 @@ jobs:
             Linux AppImage bundle — no data is ever written to disk.
           releaseDraft: false
           prerelease: false
-          args: --bundles appimage
+          args: --bundles appimage --release
+          publishAppimage: true
