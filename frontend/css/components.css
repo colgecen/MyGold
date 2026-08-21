@@ -1,0 +1,156 @@
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.card {
+  position: relative;
+  text-align: left;
+  padding: 18px 18px 16px;
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-label {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--text-dim);
+}
+
+.card-price {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 8px 0 12px;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-change.up {
+  color: var(--ok);
+}
+.card-change.down {
+  color: var(--down);
+}
+
+.trend-bar {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.trend-bar > i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--deep), var(--neon));
+  box-shadow: 0 0 10px var(--neon);
+}
+
+/* --- Modal --- */
+.modal {
+  width: min(720px, 92vw);
+  padding: 22px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 22px;
+  cursor: pointer;
+}
+.modal-close:hover {
+  color: var(--neon);
+}
+
+.modal-head {
+  margin-bottom: 14px;
+}
+.modal-head h2 {
+  margin: 0;
+  letter-spacing: 0.12em;
+}
+.modal-price {
+  font-size: 34px;
+  font-weight: 800;
+  text-shadow: 0 0 16px rgba(0, 229, 255, 0.4);
+  font-variant-numeric: tabular-nums;
+}
+.modal-change {
+  font-size: 14px;
+}
+.modal-change.up {
+  color: var(--ok);
+}
+.modal-change.down {
+  color: var(--down);
+}
+
+.modal-chart {
+  height: 280px;
+  margin: 8px 0;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--glass-border);
+}
+
+.modal-stream {
+  font-size: 12px;
+  color: var(--text-dim);
+  max-height: 90px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Status bar --- */
+.status-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  box-shadow: 0 0 8px transparent;
+}
+.status-led.ok {
+  background: var(--ok);
+  box-shadow: 0 0 10px var(--ok);
+}
+.status-led.down {
+  background: var(--down);
+  box-shadow: 0 0 10px var(--down);
+}
+
+.statusbar.no-connection {
+  color: var(--down);
+  border-color: rgba(255, 59, 92, 0.4);
+}
