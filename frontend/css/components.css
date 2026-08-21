@@ -58,6 +58,14 @@
   color: var(--down);
 }
 
+.card-spark {
+  width: 100%;
+  height: 34px;
+  margin-top: 12px;
+  display: block;
+  opacity: 0.85;
+}
+
 .trend-bar {
   height: 4px;
   border-radius: 4px;
@@ -153,4 +161,84 @@
 .statusbar.no-connection {
   color: var(--down);
   border-color: rgba(255, 59, 92, 0.4);
+}
+
+/* --- No connection screen --- */
+.no-connection-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.no-connection-screen[hidden] {
+  display: none;
+}
+
+.nc-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 59, 92, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 59, 92, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black, transparent 75%);
+  -webkit-mask-image: radial-gradient(circle at center, black, transparent 75%);
+  animation: ncpulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ncpulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.nc-inner {
+  position: relative;
+  text-align: center;
+  padding: 34px 40px;
+  max-width: 460px;
+  border-color: rgba(255, 59, 92, 0.45);
+  box-shadow: 0 0 40px rgba(255, 59, 92, 0.25);
+}
+
+.nc-icon {
+  font-size: 40px;
+  color: var(--down);
+  text-shadow: 0 0 18px var(--down);
+}
+
+.nc-title {
+  margin: 10px 0 8px;
+  letter-spacing: 0.2em;
+  color: var(--down);
+  text-shadow: 0 0 16px rgba(255, 59, 92, 0.6);
+}
+
+.nc-text {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nc-sub {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--down);
+}
+
+.stream-row {
+  padding: 3px 4px;
+  border-bottom: 1px solid rgba(0, 229, 255, 0.06);
+  font-variant-numeric: tabular-nums;
 }
