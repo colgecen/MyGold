@@ -10,7 +10,7 @@ fn main() {
     } else {
         "Debug"
     };
-    let dst = cmake::Config::new("../../src-cpp")
+    let dst = cmake::Config::new("../src-cpp")
         .generator("Unix Makefiles")
         .define("CMAKE_BUILD_TYPE", cmake_build_type)
         .define("BUILD_TESTS", "OFF")
@@ -20,7 +20,7 @@ fn main() {
     //    emitted BEFORE we link libcore so the static linker can resolve
     //    engine_create / Engine::* symbols from libcore.a.
     cxx_build::bridge("src/cxx_bridge.rs")
-        .include("../../src-cpp/include")
+        .include("../src-cpp/include")
         .std("c++20")
         .compile("cyberfinance_cxx");
 
@@ -37,7 +37,7 @@ fn main() {
 
     let _ = PathBuf::from("src/cxx_bridge.rs");
     println!("cargo:rerun-if-changed=src/cxx_bridge.rs");
-    println!("cargo:rerun-if-changed=../../src-cpp/include");
-    println!("cargo:rerun-if-changed=../../src-cpp/src");
+    println!("cargo:rerun-if-changed=../src-cpp/include");
+    println!("cargo:rerun-if-changed=../src-cpp/src");
     println!("cargo:rerun-if-changed=build.rs");
 }
