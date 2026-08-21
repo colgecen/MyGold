@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  appimage:
+    name: Build & publish AppImage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libssl-dev libcurl4-openssl-dev nlohmann-json3-dev librsvg2-dev cmake pkg-config build-essential patchelf
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: release-${{ hashFiles('src-tauri/Cargo.toml') }}
+          restore-keys: release-
+
+      - name: Build and publish AppImage
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: "CyberFinanceTerminal ${{ github.ref_name }}"
+          releaseBody: |
+            RAM-only cyber-finance desktop terminal (Tauri + C++20 core, vanilla JS UI).
+
+            Linux AppImage bundle — no data is ever written to disk.
+          releaseDraft: false
+          prerelease: false
+          args: --bundles appimage
