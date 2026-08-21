@@ -10,6 +10,7 @@
     "frontendDist": "../frontend"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "label": "main",
@@ -31,7 +32,21 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["rpm"],
-    "icon": []
+    "targets": ["rpm", "appimage", "flatpak"],
+    "icon": [],
+    "rpm": {
+      "depends": ["webkit2gtk4.1", "openssl-libs", "librsvg2", "libcurl"]
+    },
+    "flatpak": {
+      "runtime": "org.freedesktop.Platform",
+      "runtime-version": "23.08",
+      "sdk": "org.freedesktop.Sdk",
+      "finish-args": [
+        "--share=network",
+        "--socket=wayland",
+        "--socket=x11",
+        "--device=dri"
+      ]
+    }
   }
 }
