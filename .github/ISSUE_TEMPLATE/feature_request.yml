@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a new capability for the Cyber-Finance Terminal
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem would this feature solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the feature and how it should behave.
+    validations:
+      required: true
+  - type: textarea
+    id: alt
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: "Must remain RAM-only (no persistence to disk) — security.md §1"
+        - label: "Must use only public HTTPS endpoints, no API keys"
