@@ -26,5 +26,13 @@ target_link_libraries(core
     nlohmann_json::nlohmann_json
 )
 
+# --- Unit tests (Faz 4.4) ---
+option(BUILD_TESTS "Build C++ unit tests" ON)
+if(BUILD_TESTS)
+  add_executable(core_tests tests/ramcache_test.cpp)
+  target_link_libraries(core_tests PRIVATE core CURL::libcurl nlohmann_json::nlohmann_json)
+  enable_testing()
+  add_test(NAME ramcache_test COMMAND core_tests)
+endif()
+
 # Static lib consumed by the Tauri (Rust) side via cxx in Faz 5.
-# No executable is built here; main.cpp is added later if needed for standalone tests.
