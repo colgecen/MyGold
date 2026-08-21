@@ -12,7 +12,7 @@ fn main() {
     };
     let dst = cmake::Config::new("../../src-cpp")
         .generator("Unix Makefiles")
-        .build_type(cmake_build_type)
+        .define("CMAKE_BUILD_TYPE", cmake_build_type)
         .define("BUILD_TESTS", "OFF")
         .build();
 
