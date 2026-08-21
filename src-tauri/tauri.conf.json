@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "identifier": "com.mygold.cyberfinance",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "python3 -m http.server 5173 --directory frontend",
     "devUrl": "http://localhost:5173",
-    "beforeBuildCommand": "npm run build",
-    "frontendDist": "../frontend/dist"
+    "beforeBuildCommand": "echo 'static frontend, no build step'",
+    "frontendDist": "../frontend"
   },
   "app": {
     "windows": [
