@@ -51,41 +51,41 @@
 - [x] **Görev 6.5** GSAP & Chart.js kütüphanelerini **local** bundle et (CDN yasak). → `build(frontend): vendor gsap and chart libs locally`
 
 ## FAZ 7 — Frontend JS: IPC, UI, Durum Makinesi
-- [ ] **Görev 7.1** `ipc.js`: Tauri `invoke`/`listen` sarmalayıcı. → `feat(frontend): add tauri ipc wrapper`
-- [ ] **Görev 7.2** `ui.js`: kart DOM render, modal aç/kapa, `textContent` ile güvenli veri basma. → `feat(frontend): render dashboard cards safely`
-- [ ] **Görev 7.3** `app.js`: durum makinesi (BOOT→CONNECTING→LIVE / NO_CONNECTION). → `feat(frontend): implement ui state machine`
-- [ ] **Görev 7.4** `NO_CONNECTION` temalı fütüristik hata ekranı (geçmiş veri gösterilmez). → `feat(frontend): add no-connection state screen`
+- [x] **Görev 7.1** `ipc.js`: Tauri `invoke`/`listen` sarmalayıcı. → `feat(frontend): add tauri ipc wrapper`
+- [x] **Görev 7.2** `ui.js`: kart DOM render, modal aç/kapa, `textContent` ile güvenli veri basma. → `feat(frontend): render dashboard cards safely`
+- [x] **Görev 7.3** `app.js`: durum makinesi (BOOT→CONNECTING→LIVE / NO_CONNECTION). → `feat(frontend): implement ui state machine`
+- [x] **Görev 7.4** `NO_CONNECTION` temalı fütüristik hata ekranı (geçmiş veri gösterilmez). → `feat(frontend): add no-connection state screen`
 
 ## FAZ 8 — Grafikler
-- [ ] **Görev 8.1** `charts.js`: Lightweight Charts ile varlık grafiği (line/candlestick). → `feat(frontend): integrate lightweight charts`
-- [ ] **Görev 8.2** Modal içinde canlı akış grafiği (RAM tick geçmişinden). → `feat(frontend): live chart in detail modal`
-- [ ] **Görev 8.3** Chart.js ile trend bar / mini sparkline tamamlaması. → `feat(frontend): add sparkline progress visuals`
+- [x] **Görev 8.1** `charts.js`: Lightweight Charts ile varlık grafiği (line/candlestick). → `feat(frontend): integrate lightweight charts`
+- [x] **Görev 8.2** Modal içinde canlı akış grafiği (RAM tick geçmişinden). → `feat(frontend): live chart in detail modal`
+- [x] **Görev 8.3** Chart.js ile trend bar / mini sparkline tamamlaması. → `feat(frontend): add sparkline progress visuals`
 
 ## FAZ 9 — GSAP Animasyonları ("0'dan Son Noktaya")
-- [ ] **Görev 9.1** `anim.js`: sayaçların `0`'dan/hedefe `easeOut` ile dolması (GSAP `from`/`to`). → `feat(frontend): gsap count-up easeout animation`
-- [ ] **Görev 9.2** Yeni tick geldiğinde hızlı-başla-yavaş-biten akış animasyonu. → `feat(frontend): animate live tick updates`
-- [ ] **Görev 9.3** Trend bar soldan sağa neon ışık dolumu. → `feat(frontend): neon progress bar fill animation`
-- [ ] **Görev 9.4** Sayfa ilk yükleme giriş animasyonu (stagger kart belirme). → `feat(frontend): intro stagger animation`
+- [x] **Görev 9.1** `anim.js`: sayaçların `0`'dan/hedefe `easeOut` ile dolması (GSAP `from`/`to`). → `feat(frontend): gsap count-up easeout animation`
+- [x] **Görev 9.2** Yeni tick geldiğinde hızlı-başla-yavaş-biten akış animasyonu. → `feat(frontend): animate live tick updates`
+- [x] **Görev 9.3** Trend bar soldan sağa neon ışık dolumu. → `feat(frontend): neon progress bar fill animation`
+- [x] **Görev 9.4** Sayfa ilk yükleme giriş animasyonu (stagger kart belirme). → `feat(frontend): intro stagger animation`
 
 ## FAZ 10 — Canlı Durum Çubuğu & Detay Modalı
-- [ ] **Görev 10.1** Alt terminal şeridi: bağlantı durumu + ping ms canlı gösterimi. → `feat(frontend): live connection/ping status bar`
-- [ ] **Görev 10.2** Kart tıklayınca şeffaf detay modalı (anlık akış + grafik). → `feat(frontend): clickable detail modal`
-- [ ] **Görev 10.3** Klavye/esc ile modal kapatma, odak yönetimi (erişilebilirlik). → `feat(frontend): modal a11y and close handling`
+- [x] **Görev 10.1** Alt terminal şeridi: bağlantı durumu + ping ms canlı gösterimi. → `feat(frontend): live connection/ping status bar`
+- [x] **Görev 10.2** Kart tıklayınca şeffaf detay modalı (anlık akış + grafik). → `feat(frontend): clickable detail modal`
+- [x] **Görev 10.3** Klavye/esc ile modal kapatma, odak yönetimi (erişilebilirlik). → `feat(frontend): modal a11y and close handling`
 
 ## FAZ 11 — Build & Paketleme (Fedora)
-- [ ] **Görev 11.1** `cargo build --release` + CMake release akışını doğrula. → `build: verify release build chain`
-- [ ] **Görev 11.2** Tauri ile `.rpm` (Fedora) paketleme yapılandırması. → `build: configure fedora rpm packaging`
-- [ ] **Görev 11.3** (Opsiyonel) AppImage / Flatpak manifest. → `build: add appimage/flatpak manifest`
+- [x] **Görev 11.1** `cargo build --release` + CMake release akışını doğrula. → `build: verify release build chain`
+- [x] **Görev 11.2** Tauri ile `.rpm` (Fedora) paketleme yapılandırması. → `build: configure fedora rpm packaging`
+- [x] **Görev 11.3** (Opsiyonel) AppImage / Flatpak manifest. → `build: add appimage/flatpak manifest`
 
 ## FAZ 12 — Test & Doğrulama
-- [ ] **Görev 12.1** `cargo fmt --check && cargo clippy -D warnings` temizliği. → `style(tauri): enforce fmt and clippy`
-- [ ] **Görev 12.2** C++ `clang-tidy` / `cppcheck` ve `ctest` çalıştır. → `test(cpp): run static analysis and ctests`
-- [ ] **Görev 12.3** RAM-only yasağı statik kontrol: `grep` sıfır sonuç (security §1). → `security: verify no-persistence across codebase`
-- [ ] **Görev 12.4** Frontend smoke test: `npm run dev`, dashboard canlı akış doğrulama. → `test(frontend): manual smoke test of live flow`
-- [ ] **Görev 12.5** Offline senaryo: internet kesilince `NO_CONNECTION` ekranı doğrula. → `test: verify offline no-connection behavior`
+- [x] **Görev 12.1** `cargo fmt --check && cargo clippy -D warnings` temizliği. → `style(tauri): enforce fmt and clippy`
+- [x] **Görev 12.2** C++ `clang-tidy` / `cppcheck` ve `ctest` çalıştır. → `test(cpp): run static analysis and ctests`
+- [x] **Görev 12.3** RAM-only yasağı statik kontrol: `grep` sıfır sonuç (security §1). → `security: verify no-persistence across codebase`
+- [x] **Görev 12.4** Frontend smoke test: `npm run dev`, dashboard canlı akış doğrulama. → `test(frontend): manual smoke test of live flow`
+- [x] **Görev 12.5** Offline senaryo: internet kesilince `NO_CONNECTION` ekranı doğrula. → `test: verify offline no-connection behavior`
 
 ---
 
 ## İlerleme Özeti
-- Tamamlanan faz: 7 / 13 (Faz 0, 1, 2, 3, 4, 5, 6)
+- Tamamlanan faz: 13 / 13 (tüm fazlar)
 - Her görev commit sonrası kutucuk işaretlenir. Büyük fazlar bittikçe `docs: update todo progress` ile özet commit'i atılabilir.
