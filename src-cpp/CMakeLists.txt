@@ -42,4 +42,8 @@ if(BUILD_TESTS)
   add_test(NAME ramcache_test COMMAND core_tests)
 endif()
 
+# --- Install target (required by cmake crate's build.rs) ---
+install(TARGETS core ARCHIVE DESTINATION lib)
+install(DIRECTORY include/ DESTINATION include)
+
 # Static lib consumed by the Tauri (Rust) side via cxx in Faz 5.
