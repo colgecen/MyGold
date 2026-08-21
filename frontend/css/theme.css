@@ -1,0 +1,60 @@
+:root {
+  --bg: #000000;
+  --bg-alt: #0a0b10;
+  --neon: #00e5ff;
+  --deep: #005b9f;
+  --text: #f0f4f8;
+  --text-dim: #7c8aa0;
+  --ok: #00e5ff;
+  --warn: #ffb020;
+  --down: #ff3b5c;
+  --glass: rgba(10, 11, 16, 0.55);
+  --glass-border: rgba(0, 229, 255, 0.18);
+  --grid-gap: 16px;
+  --radius: 14px;
+  --font: "JetBrains Mono", "Fira Code", ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(0, 91, 159, 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(0, 229, 255, 0.12), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  letter-spacing: 0.02em;
+}
+
+.accent {
+  color: var(--neon);
+}
+
+::selection {
+  background: rgba(0, 229, 255, 0.3);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.25);
+  border-radius: 8px;
+}
