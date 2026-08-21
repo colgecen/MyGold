@@ -6,6 +6,13 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+# Default to Release when no build type is supplied so the vendored static lib
+# is optimized (the Tauri side passes an explicit build type via build.rs).
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "-O2 -DNDEBUG")
+
 # --- Dependencies (resolved via vcpkg toolchain) ---
 find_package(CURL REQUIRED)
 find_package(nlohmann_json REQUIRED)

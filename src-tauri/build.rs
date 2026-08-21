@@ -3,8 +3,16 @@ use std::path::PathBuf;
 fn main() {
     // 1) Build the C++ core (libcore.a) via CMake. It pulls in curl + nlohmann-json
     //    through vcpkg, and compiles the cxx bridge entrypoints (engine_bridge.cpp).
+    //    Track the cargo profile so `cargo build --release` yields an optimized lib.
+    let profile = std::env::var("PROFILE").unwrap_or_else(|_| "debug".to_string());
+    let cmake_build_type = if profile == "release" {
+        "Release"
+    } else {
+        "Debug"
+    };
     let dst = cmake::Config::new("../../src-cpp")
         .generator("Unix Makefiles")
+        .build_type(cmake_build_type)
         .define("BUILD_TESTS", "OFF")
         .build();
 
