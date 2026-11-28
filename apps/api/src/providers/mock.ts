@@ -4,12 +4,7 @@ import {
   computeChangeAbs,
   computeChangePct,
 } from "@mygold/shared";
-import type {
-  Candle,
-  Interval,
-  ProviderSymbol,
-  Range,
-} from "@mygold/shared";
+import type { Candle, Interval, ProviderSymbol, Range } from "@mygold/shared";
 import type { ProviderQuote, ProviderTestResult, QuoteProvider } from "./types.js";
 import { SYMBOL_UNITS } from "./types.js";
 
@@ -53,9 +48,7 @@ export class MockProvider implements QuoteProvider {
   private readonly lastTick = new Map<ProviderSymbol, number>();
 
   constructor() {
-    for (const [symbol, price] of Object.entries(BASE_PRICES) as Array<
-      [ProviderSymbol, number]
-    >) {
+    for (const [symbol, price] of Object.entries(BASE_PRICES) as Array<[ProviderSymbol, number]>) {
       this.prices.set(symbol, price);
       const offset = (hashString(symbol) % 2000) / 100_000 - 0.01;
       this.previousClose.set(symbol, price * (1 + offset));
@@ -101,39 +94,40 @@ export class MockProvider implements QuoteProvider {
     const elapsed = Math.min(60_000, Math.max(0, now - last));
     const steps = Math.max(1, Math.round(elapsed / 5000));
     let next = current;
+    const anchor = BASE_PRICES[symbol];
     for (let i = 0; i < steps; i += 1) {
-      const shock = (Math.random() - 0.5) * 0.0024;
-      next *= 1 + shock;
+      const shock = (Math.random() - 0.5) * 0.0006;
+      const reversion = ((anchor - next) / anchor) * 0.02;
+      next *= 1 + shock + reversion;
     }
     this.prices.set(symbol, next);
     this.lastTick.set(symbol, now);
     return next;
   }
 
-  async fetchHistory(
-    symbol: ProviderSymbol,
-    range: Range,
-    interval: Interval,
-  ): Promise<Candle[]> {
+  async fetchHistory(symbol: ProviderSymbol, range: Range, interval: Interval): Promise<Candle[]> {
     const now = Date.now();
     const intervalSeconds = INTERVAL_SECONDS[interval];
-    const totalSeconds = Math.min(
-      RANGE_SECONDS[range],
-      500 * intervalSeconds,
-    );
+    const totalSeconds = Math.min(RANGE_SECONDS[range], 500 * intervalSeconds);
     const start = now - totalSeconds * 1000;
     const count = Math.max(2, Math.floor(totalSeconds / intervalSeconds));
     const current = this.prices.get(symbol) ?? BASE_PRICES[symbol];
     const previous = this.previousClose.get(symbol) ?? current;
     const random = mulberry32(hashString(`${symbol}:${range}:${interval}`));
     const values: number[] = [];
+    const phase = random() * Math.PI * 2;
+    const days = Math.max(1, totalSeconds / 86_400);
+    const swingAmp = 0.009 * Math.sqrt(days);
     let value = previous;
     for (let i = 0; i < count; i += 1) {
       const progress = i / Math.max(1, count - 1);
-      const wave = Math.sin(progress * Math.PI * 3 + random() * 0.4) * 0.004;
-      const noise = (random() - 0.5) * 0.003;
-      const pull = (current - value) / Math.max(1, count - i);
-      value = Math.max(0.0001, value * (1 + wave + noise) + pull);
+      // Envelope tapers the wave to zero at the present so the last candle
+      // meets the live price instead of jumping to it.
+      const envelope = Math.sin(progress * Math.PI);
+      const swing = Math.sin(progress * Math.PI * 2 + phase) * swingAmp * envelope;
+      const anchor = (previous + (current - previous) * progress) * (1 + swing);
+      const noise = (random() - 0.5) * 0.0009;
+      value = Math.max(0.0001, value + (anchor - value) * 0.18) * (1 + noise);
       values.push(value);
     }
     values[values.length - 1] = current;

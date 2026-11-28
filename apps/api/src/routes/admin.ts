@@ -29,6 +29,11 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
     return { providers: providerRegistry.adminSnapshot() };
   });
 
+  app.post("/api/admin/providers/refresh", { preHandler: requireAdmin }, async () => {
+    providerRegistry.refreshAll();
+    return { refreshed: true, providers: providerRegistry.adminSnapshot() };
+  });
+
   app.put<{ Params: { id: string } }>(
     "/api/admin/providers/:id/key",
     { preHandler: requireAdmin },
