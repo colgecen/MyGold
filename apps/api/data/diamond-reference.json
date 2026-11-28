@@ -1,0 +1,79 @@
+{
+  "version": "2026.1",
+  "currency": "USD",
+  "effectiveDate": "2026-01-01",
+  "caratBands": [
+    { "min": 0.01, "max": 0.3, "baseUsdPerCarat": 900 },
+    { "min": 0.3, "max": 0.4, "baseUsdPerCarat": 1500 },
+    { "min": 0.4, "max": 0.5, "baseUsdPerCarat": 1900 },
+    { "min": 0.5, "max": 0.7, "baseUsdPerCarat": 2800 },
+    { "min": 0.7, "max": 0.9, "baseUsdPerCarat": 3800 },
+    { "min": 0.9, "max": 1.0, "baseUsdPerCarat": 4600 },
+    { "min": 1.0, "max": 1.5, "baseUsdPerCarat": 5600 },
+    { "min": 1.5, "max": 2.0, "baseUsdPerCarat": 6800 },
+    { "min": 2.0, "max": 3.0, "baseUsdPerCarat": 8200 },
+    { "min": 3.0, "max": 4.0, "baseUsdPerCarat": 9800 },
+    { "min": 4.0, "max": 5.0, "baseUsdPerCarat": 11000 },
+    { "min": 5.0, "max": 10.0, "baseUsdPerCarat": 12500 },
+    { "min": 10.0, "max": 100.01, "baseUsdPerCarat": 15000 }
+  ],
+  "colorMultipliers": {
+    "D": 1.45,
+    "E": 1.32,
+    "F": 1.22,
+    "G": 1.0,
+    "H": 0.92,
+    "I": 0.85,
+    "J": 0.78,
+    "K": 0.7,
+    "L": 0.63,
+    "M": 0.57,
+    "N": 0.5,
+    "O": 0.44,
+    "P": 0.39,
+    "Q": 0.34,
+    "R": 0.3,
+    "S": 0.26,
+    "T": 0.23,
+    "U": 0.2,
+    "V": 0.18,
+    "W": 0.16,
+    "X": 0.14,
+    "Y": 0.12,
+    "Z": 0.1
+  },
+  "clarityMultipliers": {
+    "FL": 1.45,
+    "IF": 1.38,
+    "VVS1": 1.28,
+    "VVS2": 1.2,
+    "VS1": 1.0,
+    "VS2": 0.94,
+    "SI1": 0.85,
+    "SI2": 0.77,
+    "I1": 0.62,
+    "I2": 0.48,
+    "I3": 0.36
+  },
+  "cutMultipliers": {
+    "Excellent": 1.0,
+    "Very Good": 0.95,
+    "Good": 0.88,
+    "Fair": 0.78,
+    "Poor": 0.65
+  },
+  "certificateMultipliers": {
+    "GIA": 1.0,
+    "IGI": 0.88,
+    "none": 0.78
+  },
+  "originMultipliers": {
+    "natural": 1.0,
+    "lab": 0.35
+  },
+  "rangePct": { "low": -0.12, "high": 0.12 },
+  "methodology": {
+    "tr": "Bu tablo, yuvarlak kesim doğal ve laboratuvar elmaslar için Rapaport benzeri perakende referans aralıklarından türetilmiştir. Canlı piyasa fiyatı değildir; gerçek fiyat sertifika, fluoresans, ölçüler ve satıcıya göre değişir.",
+    "en": "This table is derived from Rapaport-style retail reference ranges for round natural and lab-grown diamonds. It is not a live market price; actual prices vary by certificate, fluorescence, measurements, and seller."
+  }
+}
