@@ -1,8 +1,4 @@
-import {
-  createCipheriv,
-  createDecipheriv,
-  randomBytes,
-} from "node:crypto";
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -130,11 +126,7 @@ export class SecretVault {
     const key = this.masterKey;
     if (!key) throw new ConfigurationError("Master key is not loaded.");
     try {
-      const decipher = createDecipheriv(
-        "aes-256-gcm",
-        key,
-        Buffer.from(parsed.iv, "base64"),
-      );
+      const decipher = createDecipheriv("aes-256-gcm", key, Buffer.from(parsed.iv, "base64"));
       decipher.setAAD(AAD);
       decipher.setAuthTag(Buffer.from(parsed.tag, "base64"));
       const plaintext = Buffer.concat([
@@ -156,10 +148,7 @@ export class SecretVault {
     const iv = randomBytes(12);
     const cipher = createCipheriv("aes-256-gcm", key, iv);
     cipher.setAAD(AAD);
-    const data = Buffer.concat([
-      cipher.update(JSON.stringify(entries), "utf8"),
-      cipher.final(),
-    ]);
+    const data = Buffer.concat([cipher.update(JSON.stringify(entries), "utf8"), cipher.final()]);
     const payload: EncryptedFile = {
       version: 1,
       alg: "aes-256-gcm",

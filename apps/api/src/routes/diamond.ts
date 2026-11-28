@@ -1,8 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import {
-  diamondInputSchema,
-  type DiamondInput,
-} from "@mygold/shared";
+import { diamondInputSchema, type DiamondInput } from "@mygold/shared";
 import { marketEngine } from "../services/market.js";
 import { diamondService } from "../services/diamond.js";
 

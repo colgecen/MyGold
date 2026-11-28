@@ -11,10 +11,7 @@ function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(left, right);
 }
 
-export async function requireAdmin(
-  request: FastifyRequest,
-  reply: FastifyReply,
-): Promise<void> {
+export async function requireAdmin(request: FastifyRequest, reply: FastifyReply): Promise<void> {
   if (config.adminToken) {
     const raw = request.headers["x-admin-token"];
     const provided = Array.isArray(raw) ? raw[0] : raw;

@@ -38,7 +38,8 @@ export class MetalsApiProvider implements QuoteProvider {
   }
 
   async fetchQuotes(symbols: ProviderSymbol[], apiKey: string): Promise<ProviderQuote[]> {
-    if (!apiKey) throw new ProviderError(this.id, "API key is not configured", { retryable: false });
+    if (!apiKey)
+      throw new ProviderError(this.id, "API key is not configured", { retryable: false });
     const requested = symbols
       .map((symbol) => ({ symbol, apiSymbol: SYMBOL_MAP[symbol] }))
       .filter((entry): entry is { symbol: ProviderSymbol; apiSymbol: string } =>
@@ -91,8 +92,7 @@ export class MetalsApiProvider implements QuoteProvider {
   async testKey(apiKey: string): Promise<ProviderTestResult> {
     const started = Date.now();
     const url =
-      `${BASE_URL}/latest?access_key=${encodeURIComponent(apiKey)}` +
-      "&base=USD&symbols=COPPER";
+      `${BASE_URL}/latest?access_key=${encodeURIComponent(apiKey)}` + "&base=USD&symbols=COPPER";
     const payload = await fetchJson<MetalsApiResponse>(this.id, url, { timeoutMs: 8000 });
     if (payload.success === false || payload.error) {
       throw new ProviderError(this.id, payload.error?.info ?? "Key test failed", {

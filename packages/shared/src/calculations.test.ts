@@ -83,36 +83,32 @@ describe("change helpers", () => {
 
 describe("resolveDataStatus", () => {
   it("marks fresh data live", () => {
-    expect(
-      resolveDataStatus({ baseStatus: "live", ageMs: 1000, delaySeconds: 0 }),
-    ).toBe("live");
+    expect(resolveDataStatus({ baseStatus: "live", ageMs: 1000, delaySeconds: 0 })).toBe("live");
   });
 
   it("marks 31 second old data delayed", () => {
-    expect(
-      resolveDataStatus({ baseStatus: "live", ageMs: 31_000, delaySeconds: 0 }),
-    ).toBe("delayed");
+    expect(resolveDataStatus({ baseStatus: "live", ageMs: 31_000, delaySeconds: 0 })).toBe(
+      "delayed",
+    );
   });
 
   it("marks data older than two minutes stale", () => {
-    expect(
-      resolveDataStatus({ baseStatus: "live", ageMs: 121_000, delaySeconds: 0 }),
-    ).toBe("stale");
+    expect(resolveDataStatus({ baseStatus: "live", ageMs: 121_000, delaySeconds: 0 })).toBe(
+      "stale",
+    );
   });
 
   it("preserves demo and unavailable statuses", () => {
-    expect(
-      resolveDataStatus({ baseStatus: "demo", ageMs: 0, delaySeconds: 0 }),
-    ).toBe("demo");
-    expect(
-      resolveDataStatus({ baseStatus: "unavailable", ageMs: 0, delaySeconds: 0 }),
-    ).toBe("unavailable");
+    expect(resolveDataStatus({ baseStatus: "demo", ageMs: 0, delaySeconds: 0 })).toBe("demo");
+    expect(resolveDataStatus({ baseStatus: "unavailable", ageMs: 0, delaySeconds: 0 })).toBe(
+      "unavailable",
+    );
   });
 
   it("keeps delayed when the provider declares a delay", () => {
-    expect(
-      resolveDataStatus({ baseStatus: "delayed", ageMs: 0, delaySeconds: 60 }),
-    ).toBe("delayed");
+    expect(resolveDataStatus({ baseStatus: "delayed", ageMs: 0, delaySeconds: 60 })).toBe(
+      "delayed",
+    );
   });
 });
 

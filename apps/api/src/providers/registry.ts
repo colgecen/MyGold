@@ -225,7 +225,10 @@ export class ProviderRegistry {
     }
     const chains = new Map<ProviderSymbol, ProviderId[]>();
     for (const symbol of symbols) {
-      chains.set(symbol, this.chainFor(symbol).filter((id) => this.isUsable(id)));
+      chains.set(
+        symbol,
+        this.chainFor(symbol).filter((id) => this.isUsable(id)),
+      );
     }
 
     for (let round = 0; round < 3 && pending.size > 0; round += 1) {
@@ -299,7 +302,11 @@ export class ProviderRegistry {
     return runtime.configured;
   }
 
-  private recordSuccess(runtime: ProviderRuntime, latencyMs: number, quotes: ProviderQuote[] = []): void {
+  private recordSuccess(
+    runtime: ProviderRuntime,
+    latencyMs: number,
+    quotes: ProviderQuote[] = [],
+  ): void {
     runtime.breaker.recordSuccess();
     runtime.latencyMs = latencyMs;
     runtime.lastSuccessAt = Date.now();
@@ -416,12 +423,7 @@ export class ProviderRegistry {
       const resolved = this.resolveKey(providerId);
       if (!resolved) continue;
       try {
-        const candles = await runtime.provider.fetchHistory(
-          symbol,
-          range,
-          interval,
-          resolved.key,
-        );
+        const candles = await runtime.provider.fetchHistory(symbol, range, interval, resolved.key);
         if (candles && candles.length) return { candles, source: providerId };
       } catch (error) {
         logger.warn(

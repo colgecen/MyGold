@@ -105,8 +105,7 @@ export async function buildApp() {
     const message = error instanceof Error ? error.message : "Request failed.";
     void reply.code(statusCode).send({
       error: statusCode >= 500 ? "internal_error" : "request_error",
-      message:
-        statusCode >= 500 ? "Unexpected server error." : sanitizeMessage(message),
+      message: statusCode >= 500 ? "Unexpected server error." : sanitizeMessage(message),
     });
   });
 

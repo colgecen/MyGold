@@ -26,19 +26,13 @@ export function safeDivide(numerator: number, denominator: number): number | nul
   return numerator / denominator;
 }
 
-export function computeChangePct(
-  current: number | null,
-  previous: number | null,
-): number | null {
+export function computeChangePct(current: number | null, previous: number | null): number | null {
   if (current == null || previous == null || previous === 0) return null;
   if (!Number.isFinite(current) || !Number.isFinite(previous)) return null;
   return ((current - previous) / previous) * 100;
 }
 
-export function computeChangeAbs(
-  current: number | null,
-  previous: number | null,
-): number | null {
+export function computeChangeAbs(current: number | null, previous: number | null): number | null {
   if (current == null || previous == null) return null;
   if (!Number.isFinite(current) || !Number.isFinite(previous)) return null;
   return current - previous;
@@ -53,7 +47,14 @@ export function calculateKaratPrice(price24: number, karat: Karat): number {
 }
 
 export function convertWeight(value: number, from: Unit, to: Unit): number | null {
-  if (from === "t" || from === "ct" || from === "USD" || to === "t" || to === "ct" || to === "USD") {
+  if (
+    from === "t" ||
+    from === "ct" ||
+    from === "USD" ||
+    to === "t" ||
+    to === "ct" ||
+    to === "USD"
+  ) {
     return null;
   }
   const grams = value * UNIT_TO_GRAMS[from];
@@ -68,8 +69,7 @@ export function calculateConverter(input: {
   currency: Currency;
 }): ConverterResult {
   const { weight, unit, karat, pricePerGram, currency } = input;
-  const unitGrams =
-    unit === "t" || unit === "ct" || unit === "USD" ? 0 : UNIT_TO_GRAMS[unit];
+  const unitGrams = unit === "t" || unit === "ct" || unit === "USD" ? 0 : UNIT_TO_GRAMS[unit];
   const pureGrams = weight * unitGrams * KARAT_FACTORS[karat];
   return {
     weight,
@@ -138,7 +138,10 @@ export function deriveAssetQuote(input: DeriveAssetQuoteInput): AssetQuote {
 
   const usesFx = asset.id !== "USD_TRY" && fx != null;
   const statusBase = pickStatus(base.status, usesFx ? fx?.status : undefined);
-  const lastUpdated = Math.min(base.timestamp, usesFx ? (fx?.timestamp ?? base.timestamp) : base.timestamp);
+  const lastUpdated = Math.min(
+    base.timestamp,
+    usesFx ? (fx?.timestamp ?? base.timestamp) : base.timestamp,
+  );
   const ageMs = Math.max(0, now - lastUpdated);
   const delaySeconds = Math.max(base.delaySeconds, usesFx ? (fx?.delaySeconds ?? 0) : 0);
   const status = resolveDataStatus({ baseStatus: statusBase, ageMs, delaySeconds });
@@ -204,9 +207,7 @@ export function deriveAssetQuote(input: DeriveAssetQuoteInput): AssetQuote {
   const previousCloseUsd = base.previousClose;
   const priceTry = fx ? base.price * fx.price : null;
   const previousCloseTry =
-    fx && base.previousClose != null
-      ? base.previousClose * (fx.previousClose ?? fx.price)
-      : null;
+    fx && base.previousClose != null ? base.previousClose * (fx.previousClose ?? fx.price) : null;
   const changePctUsd = base.changePct ?? computeChangePct(priceUsd, previousCloseUsd);
   const changePctTry = computeChangePct(priceTry, previousCloseTry);
 
@@ -271,8 +272,6 @@ export function computeConnectionStatus(quotes: AssetQuote[]): ConnectionStatus 
   if (!quotes.length) return "no_connection";
   const available = quotes.filter((quote) => quote.status !== "unavailable");
   if (!available.length) return "no_connection";
-  const allFresh = available.every(
-    (quote) => quote.status === "live" || quote.status === "demo",
-  );
+  const allFresh = available.every((quote) => quote.status === "live" || quote.status === "demo");
   return allFresh ? "live" : "degraded";
 }

@@ -82,16 +82,15 @@ function parseSeriesTime(value: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function providerError(providerId: string, payload: { code?: number; message?: string }): ProviderError {
+function providerError(
+  providerId: string,
+  payload: { code?: number; message?: string },
+): ProviderError {
   const code = payload.code ?? null;
-  return new ProviderError(
-    providerId,
-    payload.message ?? "Twelve Data request failed",
-    {
-      retryable: code === 429 || (code != null && code >= 500),
-      statusCode: code,
-    },
-  );
+  return new ProviderError(providerId, payload.message ?? "Twelve Data request failed", {
+    retryable: code === 429 || (code != null && code >= 500),
+    statusCode: code,
+  });
 }
 
 export class TwelveDataProvider implements QuoteProvider {
@@ -107,7 +106,8 @@ export class TwelveDataProvider implements QuoteProvider {
   }
 
   async fetchQuotes(symbols: ProviderSymbol[], apiKey: string): Promise<ProviderQuote[]> {
-    if (!apiKey) throw new ProviderError(this.id, "API key is not configured", { retryable: false });
+    if (!apiKey)
+      throw new ProviderError(this.id, "API key is not configured", { retryable: false });
     const out: ProviderQuote[] = [];
     for (const symbol of symbols) {
       const providerSymbol = SYMBOL_MAP[symbol];
@@ -126,8 +126,7 @@ export class TwelveDataProvider implements QuoteProvider {
       const previousClose = toFiniteNumber(payload.previous_close);
       const changePct =
         toFiniteNumber(payload.percent_change) ?? computeChangePct(price, previousClose);
-      const changeAbs =
-        toFiniteNumber(payload.change) ?? computeChangeAbs(price, previousClose);
+      const changeAbs = toFiniteNumber(payload.change) ?? computeChangeAbs(price, previousClose);
       const timestamp = parseTimestamp(payload.timestamp) ?? Date.now();
       const meta = SYMBOL_UNITS[symbol];
       out.push({

@@ -55,9 +55,7 @@ export class CircuitBreaker {
       failures: this.failures,
       openedAt: this.openedAt,
       nextAttemptAt:
-        this.state === "open" && this.openedAt != null
-          ? this.openedAt + this.cooldownMs
-          : null,
+        this.state === "open" && this.openedAt != null ? this.openedAt + this.cooldownMs : null,
     };
   }
 
@@ -73,9 +71,7 @@ export class CircuitBreaker {
   }
 
   get retryAt(): number | null {
-    return this.state === "open" && this.openedAt != null
-      ? this.openedAt + this.cooldownMs
-      : null;
+    return this.state === "open" && this.openedAt != null ? this.openedAt + this.cooldownMs : null;
   }
 
   get now(): number {

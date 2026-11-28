@@ -60,17 +60,7 @@ export type DiamondColor =
   | "Y"
   | "Z";
 export type DiamondClarity =
-  | "FL"
-  | "IF"
-  | "VVS1"
-  | "VVS2"
-  | "VS1"
-  | "VS2"
-  | "SI1"
-  | "SI2"
-  | "I1"
-  | "I2"
-  | "I3";
+  "FL" | "IF" | "VVS1" | "VVS2" | "VS1" | "VS2" | "SI1" | "SI2" | "I1" | "I2" | "I3";
 export type DiamondCut = "Excellent" | "Very Good" | "Good" | "Fair" | "Poor";
 export type DiamondCertificate = "GIA" | "IGI" | "none";
 export type DiamondOrigin = "natural" | "lab";
@@ -229,9 +219,7 @@ export type WsServerMessage =
   | PongMessage
   | ErrorMessage;
 
-export type WsClientMessage =
-  | { type: "subscribe"; assetIds: AssetId[] }
-  | { type: "ping" };
+export type WsClientMessage = { type: "subscribe"; assetIds: AssetId[] } | { type: "ping" };
 
 export interface DiamondInput {
   carat: number;

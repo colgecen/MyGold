@@ -1,7 +1,4 @@
-import {
-  computeChangeAbs,
-  computeChangePct,
-} from "@mygold/shared";
+import { computeChangeAbs, computeChangePct } from "@mygold/shared";
 import type { ProviderSymbol } from "@mygold/shared";
 import { fetchJson, parseUnixSeconds, toFiniteNumber } from "../lib/http.js";
 import { ProviderError } from "../lib/errors.js";
@@ -41,7 +38,8 @@ export class GoldApiProvider implements QuoteProvider {
   }
 
   async fetchQuotes(symbols: ProviderSymbol[], apiKey: string): Promise<ProviderQuote[]> {
-    if (!apiKey) throw new ProviderError(this.id, "API key is not configured", { retryable: false });
+    if (!apiKey)
+      throw new ProviderError(this.id, "API key is not configured", { retryable: false });
     const out: ProviderQuote[] = [];
     for (const symbol of symbols) {
       const path = SYMBOL_MAP[symbol];
@@ -61,10 +59,8 @@ export class GoldApiProvider implements QuoteProvider {
         });
       }
       const previousClose = toFiniteNumber(payload.prev_close_price);
-      const changePct =
-        toFiniteNumber(payload.chp) ?? computeChangePct(price, previousClose);
-      const changeAbs =
-        toFiniteNumber(payload.ch) ?? computeChangeAbs(price, previousClose);
+      const changePct = toFiniteNumber(payload.chp) ?? computeChangePct(price, previousClose);
+      const changeAbs = toFiniteNumber(payload.ch) ?? computeChangeAbs(price, previousClose);
       const timestamp = parseUnixSeconds(payload.timestamp) ?? Date.now();
       const meta = SYMBOL_UNITS[symbol];
       out.push({

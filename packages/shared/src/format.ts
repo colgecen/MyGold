@@ -72,11 +72,7 @@ export function formatDateTime(
   }).format(new Date(timestamp));
 }
 
-export function formatClock(
-  date: Date,
-  locale: Locale,
-  timeZone = "Europe/Istanbul",
-): string {
+export function formatClock(date: Date, locale: Locale, timeZone = "Europe/Istanbul"): string {
   return new Intl.DateTimeFormat(localeTag(locale), {
     hour: "2-digit",
     minute: "2-digit",

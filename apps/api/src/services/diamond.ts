@@ -27,7 +27,9 @@ function ensureMultipliers(
     return typeof value !== "number" || !Number.isFinite(value) || value <= 0;
   });
   if (missing.length) {
-    throw new ConfigurationError(`Diamond reference is missing ${label} multipliers: ${missing.join(", ")}`);
+    throw new ConfigurationError(
+      `Diamond reference is missing ${label} multipliers: ${missing.join(", ")}`,
+    );
   }
 }
 

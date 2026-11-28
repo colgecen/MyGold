@@ -6,7 +6,10 @@ export interface TimedValue {
   value: number;
 }
 
-export function getRangeStartSeconds(range: Range, nowSeconds = Math.floor(Date.now() / 1000)): number {
+export function getRangeStartSeconds(
+  range: Range,
+  nowSeconds = Math.floor(Date.now() / 1000),
+): number {
   if (range === "ALL") return 0;
   if (range === "YTD") {
     const date = new Date(nowSeconds * 1000);
@@ -33,11 +36,7 @@ export function candleAtOrBefore(candles: Candle[], time: number): Candle | null
   return found;
 }
 
-export function convertCandlesToTry(
-  candles: Candle[],
-  fxCandles: Candle[],
-  divisor = 1,
-): Candle[] {
+export function convertCandlesToTry(candles: Candle[], fxCandles: Candle[], divisor = 1): Candle[] {
   if (!fxCandles.length || divisor <= 0) return [];
   const out: Candle[] = [];
   for (const candle of candles) {
@@ -83,7 +82,10 @@ export function normalizeSeries(series: TimedValue[]): TimedValue[] {
   return series.map((point) => ({ time: point.time, value: (point.value / base) * 100 }));
 }
 
-export function alignTimedSeries(a: TimedValue[], b: TimedValue[]): Array<[TimedValue, TimedValue]> {
+export function alignTimedSeries(
+  a: TimedValue[],
+  b: TimedValue[],
+): Array<[TimedValue, TimedValue]> {
   const map = new Map<number, TimedValue>();
   for (const point of b) map.set(point.time, point);
   const pairs: Array<[TimedValue, TimedValue]> = [];

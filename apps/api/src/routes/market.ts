@@ -12,7 +12,10 @@ import { CONVERTER_UNITS, convertGold } from "../services/converter.js";
 import { converterQuerySchema } from "@mygold/shared";
 import type { Karat } from "@mygold/shared";
 
-function badRequest(message: string, details?: unknown): { error: string; message: string; details?: unknown } {
+function badRequest(
+  message: string,
+  details?: unknown,
+): { error: string; message: string; details?: unknown } {
   return details ? { error: "bad_request", message, details } : { error: "bad_request", message };
 }
 

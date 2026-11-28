@@ -35,16 +35,13 @@ function parseMasterKey(raw: string): Buffer | null {
   if (/^[0-9a-fA-F]{64}$/.test(trimmed)) return Buffer.from(trimmed, "hex");
   const decoded = Buffer.from(trimmed, "base64");
   if (decoded.length === 32) return decoded;
-  throw new Error(
-    "MYGOLD_MASTER_KEY must be 32 bytes encoded as base64 or 64 hex characters.",
-  );
+  throw new Error("MYGOLD_MASTER_KEY must be 32 bytes encoded as base64 or 64 hex characters.");
 }
 
 export type DataMode = "auto" | "mock" | "live";
 
 const dataModeRaw = readString("DATA_MODE", "auto").toLowerCase();
-const dataMode: DataMode =
-  dataModeRaw === "mock" || dataModeRaw === "live" ? dataModeRaw : "auto";
+const dataMode: DataMode = dataModeRaw === "mock" || dataModeRaw === "live" ? dataModeRaw : "auto";
 
 export interface ProviderConfig {
   key: string;

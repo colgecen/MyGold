@@ -12,9 +12,7 @@ interface TcmbRate {
 
 function parseTcmbXml(xml: string): TcmbRate | null {
   const dateMatch = xml.match(/Tarih="(\d{2})\.(\d{2})\.(\d{4})/);
-  const block = xml.match(
-    /<Currency[^>]*Kod="USD"[^>]*>([\s\S]*?)<\/Currency>/,
-  );
+  const block = xml.match(/<Currency[^>]*Kod="USD"[^>]*>([\s\S]*?)<\/Currency>/);
   if (!block?.[1]) return null;
   const buying = toFiniteNumber(block[1].match(/<ForexBuying>([\d.]+)</)?.[1]);
   const selling = toFiniteNumber(block[1].match(/<ForexSelling>([\d.]+)</)?.[1]);
