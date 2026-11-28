@@ -11,15 +11,33 @@
 node_modules/
 /vcpkg/
 
-# Frontend build output (Tauri distDir)
+# Frontend build output (legacy Tauri distDir)
 frontend/dist/
+
+# New monorepo build output
+dist/
+coverage/
+.vite/
+apps/web/dist/
+apps/api/dist/
+packages/shared/dist/
 
 # Editor / OS
 .vscode/
 .idea/
 .DS_Store
 
-# Local secrets (must never exist — no persistence policy)
+# Local secrets (never commit)
+.env
+.env.local
+.env.*.local
 *.env
 *.key
 *.pem
+/data/
+.mygold/
+*.log
+
+# Tests
+playwright-report/
+test-results/

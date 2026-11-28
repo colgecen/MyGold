@@ -1,12 +1,34 @@
 {
-  "name": "cyber-finance-frontend",
+  "name": "mygold",
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "python3 -m http.server 5173 --directory frontend",
-    "build": "echo 'static frontend, no build step'",
-    "preview": "python3 -m http.server 4173 --directory frontend",
-    "lint": "echo 'frontend linter not configured yet (Faz 6)'"
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run dev -w @mygold/api\" \"npm run dev -w @mygold/web\"",
+    "build": "npm run build -w @mygold/shared && npm run build -w @mygold/api && npm run build -w @mygold/web",
+    "typecheck": "npm run typecheck -w @mygold/shared && npm run typecheck -w @mygold/api && npm run typecheck -w @mygold/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test -w @mygold/shared && npm run test -w @mygold/api && npm run test -w @mygold/web",
+    "test:e2e": "playwright test",
+    "start": "npm run start -w @mygold/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.49.1",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
