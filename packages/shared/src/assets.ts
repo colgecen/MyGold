@@ -1,0 +1,196 @@
+import type { AssetDefinition, AssetId } from "./types.js";
+
+export const ASSET_DEFINITIONS: AssetDefinition[] = [
+  {
+    id: "GRAM_ALTIN",
+    symbol: "GA",
+    name: { tr: "Gram Altın", en: "Gold (gram)" },
+    shortName: { tr: "Gram Altın", en: "Gold/g" },
+    description: {
+      tr: "24 ayar has altının spot ons fiyatı ve USD/TRY kuru üzerinden hesaplanan gram fiyatı.",
+      en: "Spot gram gold derived from the gold ounce price and USD/TRY.",
+    },
+    category: "precious",
+    unit: "g",
+    quoteCurrency: "TRY",
+    decimals: 2,
+    baseSymbol: "XAU_USD",
+    derivedFromFx: true,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "goldapi",
+  },
+  {
+    id: "ONS_ALTIN",
+    symbol: "XAU",
+    name: { tr: "Ons Altın", en: "Gold (ounce)" },
+    shortName: { tr: "Ons Altın", en: "Gold/oz" },
+    description: {
+      tr: "Uluslararası spot altın fiyatı, troy ons başına ABD doları.",
+      en: "International spot gold price in US dollars per troy ounce.",
+    },
+    category: "precious",
+    unit: "oz",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "XAU_USD",
+    derivedFromFx: false,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "goldapi",
+  },
+  {
+    id: "GUMUS",
+    symbol: "XAG",
+    name: { tr: "Gümüş", en: "Silver" },
+    shortName: { tr: "Gümüş", en: "Silver" },
+    description: {
+      tr: "Spot gümüşün gram TL fiyatı; ons gümüş ve USD/TRY üzerinden hesaplanır.",
+      en: "Spot silver in TRY per gram, derived from silver ounce and USD/TRY.",
+    },
+    category: "precious",
+    unit: "g",
+    quoteCurrency: "TRY",
+    decimals: 2,
+    baseSymbol: "XAG_USD",
+    derivedFromFx: true,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "goldapi",
+  },
+  {
+    id: "PLATIN",
+    symbol: "XPT",
+    name: { tr: "Platin", en: "Platinum" },
+    shortName: { tr: "Platin", en: "Platinum" },
+    description: {
+      tr: "Uluslararası spot platin fiyatı, troy ons başına ABD doları.",
+      en: "International spot platinum price in US dollars per troy ounce.",
+    },
+    category: "precious",
+    unit: "oz",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "XPT_USD",
+    derivedFromFx: false,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "goldapi",
+  },
+  {
+    id: "PALADYUM",
+    symbol: "XPD",
+    name: { tr: "Paladyum", en: "Palladium" },
+    shortName: { tr: "Paladyum", en: "Palladium" },
+    description: {
+      tr: "Uluslararası spot paladyum fiyatı, troy ons başına ABD doları.",
+      en: "International spot palladium price in US dollars per troy ounce.",
+    },
+    category: "precious",
+    unit: "oz",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "XPD_USD",
+    derivedFromFx: false,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "goldapi",
+  },
+  {
+    id: "BAKIR",
+    symbol: "XCU",
+    name: { tr: "Bakır", en: "Copper" },
+    shortName: { tr: "Bakır", en: "Copper" },
+    description: {
+      tr: "Endüstriyel bakır fiyatı, ton başına ABD doları. Kaynak gecikmeli olabilir.",
+      en: "Industrial copper price in US dollars per tonne. Source may be delayed.",
+    },
+    category: "industrial",
+    unit: "t",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "COPPER_USD_T",
+    derivedFromFx: false,
+    primaryProvider: "metalsapi",
+  },
+  {
+    id: "ALUMINYUM",
+    symbol: "XAL",
+    name: { tr: "Alüminyum", en: "Aluminum" },
+    shortName: { tr: "Alüminyum", en: "Aluminum" },
+    description: {
+      tr: "Endüstriyel alüminyum fiyatı, ton başına ABD doları. Kaynak gecikmeli olabilir.",
+      en: "Industrial aluminum price in US dollars per tonne. Source may be delayed.",
+    },
+    category: "industrial",
+    unit: "t",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "ALUMINUM_USD_T",
+    derivedFromFx: false,
+    primaryProvider: "metalsapi",
+  },
+  {
+    id: "NIKEL",
+    symbol: "XNI",
+    name: { tr: "Nikel", en: "Nickel" },
+    shortName: { tr: "Nikel", en: "Nickel" },
+    description: {
+      tr: "Endüstriyel nikel fiyatı, ton başına ABD doları. Kaynak gecikmeli olabilir.",
+      en: "Industrial nickel price in US dollars per tonne. Source may be delayed.",
+    },
+    category: "industrial",
+    unit: "t",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "NICKEL_USD_T",
+    derivedFromFx: false,
+    primaryProvider: "metalsapi",
+  },
+  {
+    id: "CINKO",
+    symbol: "XZN",
+    name: { tr: "Çinko", en: "Zinc" },
+    shortName: { tr: "Çinko", en: "Zinc" },
+    description: {
+      tr: "Endüstriyel çinko fiyatı, ton başına ABD doları. Kaynak gecikmeli olabilir.",
+      en: "Industrial zinc price in US dollars per tonne. Source may be delayed.",
+    },
+    category: "industrial",
+    unit: "t",
+    quoteCurrency: "USD",
+    decimals: 2,
+    baseSymbol: "ZINC_USD_T",
+    derivedFromFx: false,
+    primaryProvider: "metalsapi",
+  },
+  {
+    id: "USD_TRY",
+    symbol: "USDTRY",
+    name: { tr: "USD/TRY", en: "USD/TRY" },
+    shortName: { tr: "Dolar", en: "Dollar" },
+    description: {
+      tr: "ABD dolarının Türk lirası karşılığı. Hesaplamalarda referans kur olarak kullanılır.",
+      en: "US dollar against the Turkish lira. Used as the reference rate in calculations.",
+    },
+    category: "reference",
+    unit: "USD",
+    quoteCurrency: "TRY",
+    decimals: 4,
+    baseSymbol: "USD_TRY",
+    derivedFromFx: false,
+    primaryProvider: "twelvedata",
+    fallbackProvider: "tcmb",
+  },
+];
+
+export const ASSETS_BY_ID: Record<AssetId, AssetDefinition> = ASSET_DEFINITIONS.reduce(
+  (acc, asset) => {
+    acc[asset.id] = asset;
+    return acc;
+  },
+  {} as Record<AssetId, AssetDefinition>,
+);
+
+export function getAsset(id: AssetId): AssetDefinition {
+  return ASSETS_BY_ID[id];
+}
+
+export function isAssetId(value: string): value is AssetId {
+  return value in ASSETS_BY_ID;
+}
