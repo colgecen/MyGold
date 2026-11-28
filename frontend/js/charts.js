@@ -48,9 +48,14 @@
     } else if (CF.state && CF.state.history[id]) {
       hist = CF.state.history[id];
     }
-    const data = hist
-      .filter((p) => p && isFinite(p.price))
-      .map((p) => ({ time: Math.floor((p.ts_ms || Date.now()) / 1000), value: p.price }));
+    const byTime = new Map();
+    for (const p of hist) {
+      if (!p || !isFinite(p.price)) continue;
+      byTime.set(Math.floor((p.ts_ms || Date.now()) / 1000), p.price);
+    }
+    const data = Array.from(byTime, ([time, value]) => ({ time, value })).sort(
+      (a, b) => a.time - b.time
+    );
     if (lcSeries && data.length) lcSeries.setData(data);
     if (lcChart) lcChart.timeScale().fitContent();
   }
