@@ -7,9 +7,12 @@ export function NotFoundPage() {
   const { t } = useTranslation();
   return (
     <div className="card mt-10">
+      <p className="pt-8 text-center text-xs font-semibold uppercase tracking-[0.3em] text-muted">
+        404
+      </p>
       <EmptyState
-        title={t("common.noData")}
-        description={t("market.noResultsHint")}
+        title={t("common.notFoundTitle")}
+        description={t("common.notFoundBody")}
         icon={<Compass size={20} aria-hidden="true" />}
         action={
           <Link to="/" className="btn btn-primary text-xs">

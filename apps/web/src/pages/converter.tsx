@@ -217,7 +217,7 @@ export function ConverterPage() {
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-muted">
-                    {t("converter.result")}
+                    {t("converter.total")}
                   </p>
                   <p className="num mt-1 text-4xl font-bold tracking-tight text-fg">
                     {formatCurrency(result?.total ?? null, currency, locale, 2)}
