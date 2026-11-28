@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { DELAY_AFTER_MS, STALE_AFTER_MS, type AssetQuote, type MarketSnapshot } from "@mygold/shared";
+import {
+  DELAY_AFTER_MS,
+  STALE_AFTER_MS,
+  type AssetQuote,
+  type MarketSnapshot,
+} from "@mygold/shared";
 import { effectiveStatus, quoteAgeMs, useMarketStore } from "@/stores/market";
 
 function quote(overrides: Partial<AssetQuote> = {}): AssetQuote {

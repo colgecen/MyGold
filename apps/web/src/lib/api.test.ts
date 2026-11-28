@@ -27,7 +27,10 @@ describe("api client", () => {
   it("maps a handler error body to ApiError", async () => {
     mockFetch(
       jsonResponse(
-        { error: "admin_local_only", message: "Provider key management is limited to loopback clients." },
+        {
+          error: "admin_local_only",
+          message: "Provider key management is limited to loopback clients.",
+        },
         403,
       ),
     );
@@ -64,9 +67,7 @@ describe("api client", () => {
   });
 
   it("posts the provider key in the request body without echoing it back", async () => {
-    const fetchMock = vi.fn(async () =>
-      jsonResponse({ source: "ui", provider: null }),
-    );
+    const fetchMock = vi.fn(async () => jsonResponse({ source: "ui", provider: null }));
     vi.stubGlobal("fetch", fetchMock);
 
     const result = await api.saveProviderKey("twelvedata", "abcdef123456", true);
