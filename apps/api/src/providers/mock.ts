@@ -122,9 +122,14 @@ export class MockProvider implements QuoteProvider {
     for (let i = 0; i < count; i += 1) {
       const progress = i / Math.max(1, count - 1);
       // Envelope tapers the wave to zero at the present so the last candle
-      // meets the live price instead of jumping to it.
+      // meets the live price instead of jumping to it. Several harmonics keep
+      // the series from reading as one clean sine wave.
       const envelope = Math.sin(progress * Math.PI);
-      const swing = Math.sin(progress * Math.PI * 2 + phase) * swingAmp * envelope;
+      const wave =
+        Math.sin(progress * Math.PI * 2 + phase) * 0.6 +
+        Math.sin(progress * Math.PI * 5.3 + phase * 1.7) * 0.27 +
+        Math.sin(progress * Math.PI * 11.9 + phase * 0.6) * 0.13;
+      const swing = wave * swingAmp * envelope;
       const anchor = (previous + (current - previous) * progress) * (1 + swing);
       const noise = (random() - 0.5) * 0.0009;
       value = Math.max(0.0001, value + (anchor - value) * 0.18) * (1 + noise);
