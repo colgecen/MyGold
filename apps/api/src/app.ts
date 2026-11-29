@@ -38,7 +38,10 @@ export async function buildApp() {
         callback(null, true);
         return;
       }
-      callback(new Error("Origin is not allowed"), false);
+      // Withhold the CORS headers instead of failing the request. Browsers send
+      // an Origin header on same-origin POSTs too, so a deployment reached via
+      // an unlisted host must not turn every write into a 500.
+      callback(null, false);
     },
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     maxAge: 600,

@@ -15,7 +15,7 @@ services:
       POLL_INTERVAL_MS: ${POLL_INTERVAL_MS:-5000}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       TRUST_PROXY: "true"
-      CORS_ORIGIN: ${MYGOLD_WEB_ORIGIN:-http://localhost:8080}
+      CORS_ORIGIN: "${MYGOLD_WEB_ORIGIN:-http://localhost:8080},http://127.0.0.1:${MYGOLD_PORT:-8080}"
       MYGOLD_ADMIN_TOKEN: ${MYGOLD_ADMIN_TOKEN:-}
       MYGOLD_MASTER_KEY: ${MYGOLD_MASTER_KEY:-}
     volumes:
