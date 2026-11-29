@@ -19,6 +19,7 @@ dist/
 coverage/
 .vite/
 apps/web/dist/
+*.tsbuildinfo
 apps/api/dist/
 packages/shared/dist/
 
