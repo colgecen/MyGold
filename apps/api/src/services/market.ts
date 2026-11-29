@@ -1,6 +1,7 @@
 import {
   ASSET_DEFINITIONS,
   MAX_SPARKLINE_POINTS,
+  TROY_OUNCE_GRAMS,
   computeConnectionStatus,
   deriveAssetQuote,
   type AssetId,
@@ -61,6 +62,7 @@ export class MarketEngine {
       "Market engine starting",
     );
     void this.poll();
+    void this.seedDemoSparklines();
     this.schedule();
   }
 
@@ -116,6 +118,51 @@ export class MarketEngine {
       list.splice(0, list.length - MAX_TICK_POINTS);
     }
     this.ticks.set(symbol, list);
+  }
+
+  /**
+   * The sparkline only grows one point per poll, so a fresh demo session would
+   * show straight three-point diagonals for the first minutes. Mock history is
+   * generated locally at no cost, so seed the column with real candle closes.
+   * Live providers are left alone: prefetching nine history series would burn
+   * the same quota the quotes need.
+   */
+  private async seedDemoSparklines(): Promise<void> {
+    if (providerRegistry.getMode() !== "mock") return;
+    const symbols = [...POLLED_SYMBOLS, "USD_TRY" as ProviderSymbol];
+    const series = new Map<ProviderSymbol, number[]>();
+    await Promise.all(
+      [...new Set(symbols)].map(async (symbol) => {
+        try {
+          const result = await providerRegistry.fetchHistory(symbol, "1D", "15m");
+          if (!result?.candles.length) return;
+          series.set(
+            symbol,
+            result.candles.slice(-MAX_SPARKLINE_POINTS).map((candle) => candle.close),
+          );
+        } catch {
+          // Seeding is cosmetic; a failure leaves the sparkline to fill naturally.
+        }
+      }),
+    );
+    const fx = series.get("USD_TRY");
+    for (const asset of ASSET_DEFINITIONS) {
+      const closes = series.get(asset.baseSymbol);
+      if (!closes?.length) continue;
+      const values =
+        asset.id === "USD_TRY"
+          ? closes
+          : fx?.length === closes.length
+            ? closes.map((close, index) => {
+                const rate = fx[index] ?? fx[fx.length - 1] ?? 1;
+                return asset.derivedFromFx ? (close * rate) / TROY_OUNCE_GRAMS : close * rate;
+              })
+            : null;
+      if (!values || (this.sparklines.get(asset.id)?.length ?? 0) >= 2) continue;
+      this.sparklines.set(asset.id, values);
+    }
+    this.recompute(Date.now());
+    this.broadcastTick(Date.now());
   }
 
   private recompute(now: number): void {
