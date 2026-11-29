@@ -14,25 +14,17 @@ export function Sparkline({ values, width = 104, height = 32, className, label }
   const { t } = useTranslation();
   const gradientId = useId();
   const points = values.filter((value) => Number.isFinite(value));
+  // A single poll has no shape to draw; a dashed placeholder repeated down a
+  // table reads as decoration. Show an explicit gap instead.
   if (points.length < 2) {
     return (
-      <svg
-        width={width}
-        height={height}
-        className={cn("text-muted/40", className)}
-        role="img"
-        aria-label={label ?? t("common.noData")}
+      <span
+        aria-hidden="true"
+        style={{ width, height }}
+        className={cn("flex items-center justify-center text-[11px] text-muted/50", className)}
       >
-        <line
-          x1={2}
-          x2={width - 2}
-          y1={height / 2}
-          y2={height / 2}
-          stroke="currentColor"
-          strokeDasharray="3 4"
-          strokeWidth={1.5}
-        />
-      </svg>
+        —
+      </span>
     );
   }
   const min = Math.min(...points);

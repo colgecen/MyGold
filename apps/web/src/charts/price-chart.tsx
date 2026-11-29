@@ -111,7 +111,7 @@ export function PriceChart({
         borderColor: palette.line,
         timeVisible: true,
         secondsVisible: false,
-        rightOffset: 4,
+        rightOffset: 6,
         barSpacing: 6,
       },
       crosshair: {
@@ -145,6 +145,7 @@ export function PriceChart({
         wickUpColor: palette.positive,
         wickDownColor: palette.negative,
         borderVisible: false,
+        priceLineVisible: false,
       });
       series.setData(
         candles.map((candle) => ({
@@ -160,6 +161,7 @@ export function PriceChart({
         upColor: palette.positive,
         downColor: palette.negative,
         thinBars: true,
+        priceLineVisible: false,
       });
       series.setData(
         candles.map((candle) => ({
@@ -171,7 +173,11 @@ export function PriceChart({
         })),
       );
     } else if (chartType === "line") {
-      const series = chart.addLineSeries({ color: palette.accent, lineWidth: 2 });
+      const series = chart.addLineSeries({
+        color: palette.accent,
+        lineWidth: 2,
+        priceLineVisible: false,
+      });
       series.setData(
         candles.map((candle) => ({ time: lineTime(candle.time), value: candle.close })),
       );
@@ -181,6 +187,7 @@ export function PriceChart({
         topColor: palette.accentFill,
         bottomColor: "rgba(0,0,0,0)",
         lineWidth: 2,
+        priceLineVisible: false,
       });
       series.setData(
         candles.map((candle) => ({ time: lineTime(candle.time), value: candle.close })),
@@ -243,7 +250,7 @@ export function PriceChart({
 
     // Pad both edges so the first and last time labels are not clipped by the
     // plot border.
-    const visibleRange = { from: -1.2, to: candles.length - 0.2 };
+    const visibleRange = { from: -1.5, to: candles.length + 2.5 };
     chart.timeScale().setVisibleLogicalRange(visibleRange);
 
     let rsiChart: IChartApi | null = null;

@@ -59,7 +59,13 @@ export function CompareChart({
         borderColor: line,
         scaleMargins: { top: 0.1, bottom: 0.1 },
       },
-      timeScale: { borderColor: line, timeVisible: true, secondsVisible: false },
+      timeScale: {
+        borderColor: line,
+        timeVisible: true,
+        secondsVisible: false,
+        rightOffset: 4,
+        fixLeftEdge: true,
+      },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: { color: rgb("--accent"), style: 3, labelBackgroundColor: rgb("--accent") },
@@ -77,7 +83,9 @@ export function CompareChart({
         color: item.color,
         lineWidth: 2,
         priceLineVisible: false,
-        lastValueVisible: true,
+        // Three series often end within a point of each other, which stacks
+        // their axis labels into a smudge. The legend shows the latest value.
+        lastValueVisible: false,
         title: item.label,
       });
       lineSeries.setData(
@@ -98,6 +106,7 @@ export function CompareChart({
     });
 
     chart.timeScale().fitContent();
+
     return () => chart.remove();
   }, [series, height, locale, theme]);
 
