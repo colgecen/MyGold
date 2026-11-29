@@ -114,26 +114,30 @@ export class MockProvider implements QuoteProvider {
     const current = this.prices.get(symbol) ?? BASE_PRICES[symbol];
     const previous = this.previousClose.get(symbol) ?? current;
     const random = mulberry32(hashString(`${symbol}:${range}:${interval}`));
-    const values: number[] = [];
     const phase = random() * Math.PI * 2;
     const days = Math.max(1, totalSeconds / 86_400);
     const swingAmp = 0.009 * Math.sqrt(days);
-    let value = previous;
+    // Shape the path in log space with three harmonics plus a small random
+    // walk, then remove the residual drift linearly so the series lands on
+    // today's price without a visible ramp at the right edge.
+    const shape: number[] = [];
+    let wander = 0;
     for (let i = 0; i < count; i += 1) {
       const progress = i / Math.max(1, count - 1);
-      // Envelope tapers the wave to zero at the present so the last candle
-      // meets the live price instead of jumping to it. Several harmonics keep
-      // the series from reading as one clean sine wave.
-      const envelope = Math.sin(progress * Math.PI);
       const wave =
-        Math.sin(progress * Math.PI * 2 + phase) * 0.6 +
-        Math.sin(progress * Math.PI * 5.3 + phase * 1.7) * 0.27 +
-        Math.sin(progress * Math.PI * 11.9 + phase * 0.6) * 0.13;
-      const swing = wave * swingAmp * envelope;
-      const anchor = (previous + (current - previous) * progress) * (1 + swing);
-      const noise = (random() - 0.5) * 0.0009;
-      value = Math.max(0.0001, value + (anchor - value) * 0.18) * (1 + noise);
-      values.push(value);
+        Math.sin(progress * Math.PI * 2 + phase) * 0.55 +
+        Math.sin(progress * Math.PI * 5.3 + phase * 1.7) * 0.3 +
+        Math.sin(progress * Math.PI * 11.9 + phase * 0.6) * 0.15;
+      wander = wander * 0.94 + (random() - 0.5) * swingAmp * 0.35;
+      shape.push(wave * swingAmp + wander);
+    }
+    const drift = Math.log(current / previous);
+    const tail = shape[shape.length - 1] ?? 0;
+    const values: number[] = [];
+    for (let i = 0; i < count; i += 1) {
+      const progress = i / Math.max(1, count - 1);
+      const noise = (shape[i] ?? 0) - tail * progress;
+      values.push(previous * Math.exp(drift * progress + noise));
     }
     values[values.length - 1] = current;
     const candles: Candle[] = [];
