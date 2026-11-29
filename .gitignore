@@ -22,6 +22,8 @@ apps/web/dist/
 *.tsbuildinfo
 apps/api/dist/
 packages/shared/dist/
+apps/desktop/build/
+apps/desktop/dist/
 
 # Editor / OS
 .vscode/
