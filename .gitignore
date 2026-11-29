@@ -35,6 +35,8 @@ packages/shared/dist/
 *.key
 *.pem
 /data/
+apps/api/data/secrets.enc
+apps/api/data/master.key
 .mygold/
 *.log
 

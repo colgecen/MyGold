@@ -1,0 +1,39 @@
+name: mygold
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    image: mygold-api:local
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3001"
+      DATA_MODE: ${DATA_MODE:-auto}
+      POLL_INTERVAL_MS: ${POLL_INTERVAL_MS:-5000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TRUST_PROXY: "true"
+      CORS_ORIGIN: ${MYGOLD_WEB_ORIGIN:-http://localhost:8080}
+      MYGOLD_ADMIN_TOKEN: ${MYGOLD_ADMIN_TOKEN:-}
+      MYGOLD_MASTER_KEY: ${MYGOLD_MASTER_KEY:-}
+    volumes:
+      - mygold-data:/app/apps/api/data
+    expose:
+      - "3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: mygold-web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${MYGOLD_PORT:-8080}:80"
+
+volumes:
+  mygold-data:
