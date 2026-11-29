@@ -155,7 +155,7 @@ npm run build        # shared → api → web üretim derlemesi
 npm run typecheck    # üç pakette TypeScript strict denetimi
 npm run lint         # ESLint (flat config)
 npm run format       # Prettier
-npm test             # 81 birim testi (shared 30, api 13, web 38)
+npm test             # 84 birim testi (shared 30, api 16, web 38)
 npm run test:e2e     # Playwright: 41 senaryo, masaüstü + mobil
 ```
 
