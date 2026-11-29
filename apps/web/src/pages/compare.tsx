@@ -22,6 +22,7 @@ import { AssetIcon } from "@/components/asset-icon";
 import { ChangeIndicator } from "@/components/change-indicator";
 import { EmptyState, ErrorState, SkeletonLine } from "@/components/states";
 import { CompareChart, comparePalette, type CompareSeries } from "@/charts/compare-chart";
+import { ChartAttribution } from "@/components/chart-attribution";
 import { useMarketStore } from "@/stores/market";
 import { useSettingsStore } from "@/stores/settings";
 import { useToastStore } from "@/stores/toast";
@@ -250,7 +251,10 @@ export function ComparePage() {
                 description={t("compare.insufficientData")}
               />
             ) : (
-              <CompareChart series={chartSeries} locale={locale} theme={theme} height={340} />
+              <>
+                <CompareChart series={chartSeries} locale={locale} theme={theme} height={340} />
+                <ChartAttribution />
+              </>
             )}
 
             {socket === "closed" ? (

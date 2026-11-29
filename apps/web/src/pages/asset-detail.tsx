@@ -27,6 +27,7 @@ import { StatusBadge, type DisplayStatus } from "@/components/status-badge";
 import { Segmented } from "@/components/segmented";
 import { EmptyState, ErrorState, NoConnectionState, SkeletonLine } from "@/components/states";
 import { PriceChart } from "@/charts/price-chart";
+import { ChartAttribution } from "@/components/chart-attribution";
 import { useMarketStore, effectiveStatus, quoteAgeMs } from "@/stores/market";
 import { useSettingsStore } from "@/stores/settings";
 import { useNow } from "@/hooks/use-now";
@@ -400,6 +401,7 @@ export function AssetDetailPage() {
               showRsi={showRsi}
               theme={theme}
             />
+            <ChartAttribution />
             {history?.note ? (
               <p className="mt-2 flex gap-2 text-[11px] leading-relaxed text-warning">
                 <Info size={13} className="mt-0.5 shrink-0" aria-hidden="true" />

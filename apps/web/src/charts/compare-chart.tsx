@@ -52,6 +52,7 @@ export function CompareChart({
         textColor: rgb("--muted"),
         fontFamily: "Inter, system-ui, sans-serif",
         fontSize: 11,
+        attributionLogo: false,
       },
       grid: { vertLines: { color: line }, horzLines: { color: line } },
       rightPriceScale: {

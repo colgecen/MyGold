@@ -97,6 +97,7 @@ export function PriceChart({
         textColor: palette.muted,
         fontFamily: "Inter, system-ui, sans-serif",
         fontSize: 11,
+        attributionLogo: false,
       },
       grid: {
         vertLines: { color: palette.line },
@@ -240,7 +241,10 @@ export function PriceChart({
       );
     }
 
-    chart.timeScale().fitContent();
+    // Pad both edges so the first and last time labels are not clipped by the
+    // plot border.
+    const visibleRange = { from: -1.2, to: candles.length - 0.2 };
+    chart.timeScale().setVisibleLogicalRange(visibleRange);
 
     let rsiChart: IChartApi | null = null;
     if (showRsi && rsiRef.current && candles.length > 15) {
@@ -292,7 +296,7 @@ export function PriceChart({
         axisLabelVisible: true,
         title: "30",
       });
-      rsiChart.timeScale().fitContent();
+      rsiChart.timeScale().setVisibleLogicalRange(visibleRange);
 
       const mainScale = chart.timeScale();
       const subScale = rsiChart.timeScale();
