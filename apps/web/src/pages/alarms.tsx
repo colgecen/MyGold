@@ -62,8 +62,6 @@ export function AlarmsPage() {
     [alarms],
   );
 
-  const activeCount = alarms.filter((alarm) => alarm.triggeredAt == null).length;
-
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const parsed = Number(target.replace(",", "."));
@@ -92,20 +90,12 @@ export function AlarmsPage() {
       <PageHeader
         title={t("alarms.title")}
         subtitle={t("alarms.subtitle")}
-        meta={
-          <span className="chip">
-            <BellRing size={12} aria-hidden="true" />
-            {t("alarms.activeCount", { count: activeCount })}
-          </span>
-        }
         actions={
           permission !== "granted" && permission !== "unsupported" ? (
             <button type="button" className="btn text-xs" onClick={() => void requestPermission()}>
               <BellPlus size={14} aria-hidden="true" />
               {t("alarms.enableNotifications")}
             </button>
-          ) : permission === "granted" ? (
-            <span className="badge badge-live">{t("alarms.permissionGranted")}</span>
           ) : null
         }
       />

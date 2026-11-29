@@ -11,7 +11,7 @@ test.describe("alarms", () => {
     await page.getByRole("button", { name: "Alarm kur" }).click();
 
     await expect(page.getByText("Alarm kuruldu.")).toBeVisible();
-    await expect(page.getByText("1 aktif alarm")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Kurulu alarmlar" })).toBeVisible();
     const row = page.getByRole("listitem").filter({ hasText: "Gram Altın" });
     await expect(row.getByText("Aktif")).toBeVisible();
     await expect(row.getByText(/≥ .*7\.000/)).toBeVisible();

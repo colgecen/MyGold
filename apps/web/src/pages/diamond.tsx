@@ -311,16 +311,6 @@ export function DiamondPage() {
                     <p className="mt-2 text-xs text-warning">{t("diamond.noFx")}</p>
                   ) : null}
                 </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
-                  <Detail label={t("diamond.color")} value={input.color} />
-                  <Detail label={t("diamond.clarity")} value={input.clarity} />
-                  <Detail label={t("diamond.cut")} value={CUT_LABELS[input.cut][locale]} />
-                  <Detail
-                    label={t("diamond.origin")}
-                    value={input.origin === "natural" ? t("diamond.natural") : t("diamond.lab")}
-                  />
-                </div>
               </div>
 
               <div className="card p-5">
@@ -360,15 +350,6 @@ function Field({
         {label}
       </label>
       {children}
-    </div>
-  );
-}
-
-function Detail({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-line/70 bg-raised/40 px-3 py-2">
-      <p className="text-[10px] uppercase tracking-wider text-muted">{label}</p>
-      <p className="mt-0.5 font-medium text-fg">{value}</p>
     </div>
   );
 }

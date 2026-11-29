@@ -83,10 +83,10 @@ export function CompareChart({
         color: item.color,
         lineWidth: 2,
         priceLineVisible: false,
-        // Three series often end within a point of each other, which stacks
-        // their axis labels into a smudge. The legend shows the latest value.
+        // Three series often end within a point of each other, so the axis
+        // labels stacked into a smudge. The legend prints name and latest
+        // value; leaving the title off removes the label entirely.
         lastValueVisible: false,
-        title: item.label,
       });
       lineSeries.setData(
         item.points

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Info, Search, Star } from "lucide-react";
+import { Info, Search, Star } from "lucide-react";
 import {
   ASSET_DEFINITIONS,
   formatAge,
@@ -84,11 +84,6 @@ export function MarketPage() {
   const featured = FEATURED.map((id) => ASSET_DEFINITIONS.find((asset) => asset.id === id)).filter(
     (asset): asset is AssetDefinition => Boolean(asset),
   );
-
-  const watchedAssets = watchlist
-    .map((id) => ASSET_DEFINITIONS.find((asset) => asset.id === id))
-    .filter((asset): asset is AssetDefinition => Boolean(asset))
-    .slice(0, 8);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -348,43 +343,6 @@ export function MarketPage() {
           )}
         </div>
       </div>
-
-      {watchedAssets.length > 0 ? (
-        <div className="mt-8">
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-fg">{t("nav.watchlist")}</h2>
-            <Link to="/watchlist" className="link inline-flex items-center gap-1 text-xs">
-              {t("watchlist.edit")} <ChevronRight size={13} aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
-            {watchedAssets.map((asset) => (
-              <Link
-                key={asset.id}
-                to={`/asset/${asset.id}`}
-                className="card-raised flex items-center justify-between gap-3 px-3 py-2.5 transition hover:border-accent/40"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-medium text-fg">{asset.name[locale]}</p>
-                  <p className="num text-[11px] text-muted">
-                    {formatCurrency(
-                      priceOf(quotes[asset.id], currency),
-                      currency,
-                      locale,
-                      decimalsOf(asset),
-                    )}
-                  </p>
-                </div>
-                <ChangeIndicator
-                  pct={changeOf(quotes[asset.id], currency)}
-                  locale={locale}
-                  size="sm"
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

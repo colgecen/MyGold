@@ -66,17 +66,7 @@ export function ConverterPage() {
 
   return (
     <div>
-      <PageHeader
-        title={t("converter.title")}
-        subtitle={t("converter.subtitle")}
-        meta={
-          <StatusBadge
-            status={status}
-            ageMs={quoteAgeMs(quote, now)}
-            delaySeconds={quote?.delaySeconds}
-          />
-        }
-      />
+      <PageHeader title={t("converter.title")} subtitle={t("converter.subtitle")} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,420px)_1fr]">
         <div className="card h-fit p-5">

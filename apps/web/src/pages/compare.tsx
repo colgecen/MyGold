@@ -384,9 +384,6 @@ export function ComparePage() {
                   ))
                 )}
               </ul>
-              <div className="border-t border-line/70 px-4 py-3 text-[11px] text-muted">
-                {t("compare.correlationValue")}: −1 … +1
-              </div>
             </div>
           </div>
 

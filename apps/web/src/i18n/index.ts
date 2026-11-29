@@ -205,7 +205,6 @@ const tr = {
     triggeredAt: "Tetiklenme",
     reached: "{{asset}} hedefe ulaştı: {{price}}",
     deleteAlarm: "Alarmı sil",
-    activeCount: "{{count}} aktif alarm",
     invalidTarget: "Hedef fiyat 0'dan büyük olmalı.",
     storageOff: "Yerel depolama kapalı. Alarmlar yalnızca bu oturumda tutulur.",
   },
@@ -243,7 +242,6 @@ const tr = {
     tableReturn: "Getiri",
     tableHigh: "Dönem yükseği",
     tableLow: "Dönem düşüğü",
-    correlationValue: "Korelasyon",
     needTwo: "İki varlık seçildiğinde grafik görünür.",
   },
   settings: {
@@ -549,7 +547,6 @@ const en = {
     triggeredAt: "Triggered at",
     reached: "{{asset}} reached the target: {{price}}",
     deleteAlarm: "Delete alarm",
-    activeCount: "{{count}} active alarms",
     invalidTarget: "Target price must be greater than 0.",
     storageOff: "Local storage is off. Alarms are kept for this session only.",
   },
@@ -587,7 +584,6 @@ const en = {
     tableReturn: "Return",
     tableHigh: "Period high",
     tableLow: "Period low",
-    correlationValue: "Correlation",
     needTwo: "The chart appears when two assets are selected.",
   },
   settings: {
