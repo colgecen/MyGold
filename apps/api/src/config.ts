@@ -62,6 +62,7 @@ export interface AppConfig {
   adminToken: string;
   masterKey: Buffer | null;
   secretsPath: string;
+  staticDir: string | null;
   diamondReferencePath: string;
   diamondReferenceOverridePath: string;
   providers: Record<Exclude<ProviderId, "mock">, ProviderConfig>;
@@ -88,6 +89,10 @@ export const config: AppConfig = {
   adminToken: readString("MYGOLD_ADMIN_TOKEN", ""),
   masterKey: parseMasterKey(readString("MYGOLD_MASTER_KEY", "")),
   secretsPath,
+  staticDir: (() => {
+    const raw = readString("MYGOLD_STATIC_DIR", "");
+    return raw ? path.resolve(process.cwd(), raw) : null;
+  })(),
   diamondReferencePath: path.resolve(
     process.cwd(),
     readString("MYGOLD_DIAMOND_REFERENCE", "./data/diamond-reference.json"),

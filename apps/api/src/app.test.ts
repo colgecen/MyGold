@@ -1,4 +1,7 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { buildApp } from "./app.js";
 
 const app = await buildApp();
@@ -47,5 +50,33 @@ describe("cors handling", () => {
       },
     });
     expect(response.headers["access-control-allow-origin"]).toBeUndefined();
+  });
+});
+
+describe("static client delivery", () => {
+  it("serves the SPA shell and keeps API 404s as JSON when configured", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "mygold-static-"));
+    await writeFile(path.join(dir, "index.html"), "<!doctype html><title>MyGold shell</title>");
+
+    const staticApp = await buildApp({ staticDir: dir });
+    try {
+      const page = await staticApp.inject({
+        method: "GET",
+        url: "/compare",
+        headers: { accept: "text/html,application/xhtml+xml" },
+      });
+      expect(page.statusCode).toBe(200);
+      expect(page.body).toContain("MyGold shell");
+
+      const root = await staticApp.inject({ method: "GET", url: "/" });
+      expect(root.statusCode).toBe(200);
+      expect(root.body).toContain("MyGold shell");
+
+      const apiMiss = await staticApp.inject({ method: "GET", url: "/api/missing" });
+      expect(apiMiss.statusCode).toBe(404);
+      expect(apiMiss.json()).toMatchObject({ error: "not_found" });
+    } finally {
+      await staticApp.close();
+    }
   });
 });

@@ -3,6 +3,7 @@ import cors from "@fastify/cors";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import websocket from "@fastify/websocket";
+import fastifyStatic from "@fastify/static";
 import { ZodError } from "zod";
 import { config } from "./config.js";
 import { logger } from "./logger.js";
@@ -19,7 +20,13 @@ function sanitizeMessage(message: string): string {
     .replace(/\b[A-Za-z0-9_-]{40,}\b/g, "[redacted]");
 }
 
-export async function buildApp() {
+export interface BuildAppOptions {
+  /** Overrides MYGOLD_STATIC_DIR so tests and embedders can serve a bundle. */
+  staticDir?: string | null;
+}
+
+export async function buildApp(options: BuildAppOptions = {}) {
+  const staticDir = options.staticDir ?? config.staticDir;
   const app = Fastify({
     loggerInstance: logger,
     trustProxy: config.trustProxy,
@@ -112,20 +119,43 @@ export async function buildApp() {
     });
   });
 
+  if (staticDir) {
+    await app.register(fastifyStatic, {
+      root: staticDir,
+      prefix: "/",
+      index: ["index.html"],
+      wildcard: false,
+    });
+  }
+
   app.setNotFoundHandler((request, reply) => {
+    // Single-page client fallback: only for document navigations, never for
+    // API or WebSocket paths.
+    if (
+      staticDir &&
+      request.method === "GET" &&
+      !request.url.startsWith("/api/") &&
+      !request.url.startsWith("/ws") &&
+      (request.headers.accept ?? "").includes("text/html")
+    ) {
+      void reply.type("text/html").sendFile("index.html");
+      return;
+    }
     void reply.code(404).send({
       error: "not_found",
       message: `No route for ${request.method} ${request.url}`,
     });
   });
 
-  app.get("/", async () => ({
-    name: "MyGold API",
-    version: "0.1.0",
-    mode: config.dataMode,
-    health: "/api/health",
-    snapshot: "/api/market/snapshot",
-  }));
+  if (!staticDir) {
+    app.get("/", async () => ({
+      name: "MyGold API",
+      version: "0.1.0",
+      mode: config.dataMode,
+      health: "/api/health",
+      snapshot: "/api/market/snapshot",
+    }));
+  }
 
   await app.register(healthRoutes);
   await app.register(marketRoutes);
