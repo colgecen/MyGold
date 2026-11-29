@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { AlertTriangle, CheckCircle2, Info, X, XCircle } from "lucide-react";
 import { useToastStore, type ToastKind } from "@/stores/toast";
 import { cn } from "@/lib/utils";
@@ -17,6 +18,7 @@ const TONES: Record<ToastKind, string> = {
 };
 
 export function ToastViewport() {
+  const { t } = useTranslation();
   const toasts = useToastStore((state) => state.toasts);
   const dismiss = useToastStore((state) => state.dismiss);
 
@@ -48,7 +50,7 @@ export function ToastViewport() {
               type="button"
               onClick={() => dismiss(toast.id)}
               className="rounded p-0.5 text-muted hover:text-fg"
-              aria-label="Kapat"
+              aria-label={t("common.close")}
             >
               <X size={14} aria-hidden="true" />
             </button>

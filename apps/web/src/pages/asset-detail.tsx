@@ -9,7 +9,6 @@ import {
   PROVIDERS,
   RANGES,
   computeCandleStats,
-  formatAge,
   formatCurrency,
   formatDateTime,
   formatNumber,
@@ -118,8 +117,6 @@ export function AssetDetailPage() {
   const otherPrice = priceOf(quote, otherCurrency);
 
   const unitLabel = formatUnit(asset.unit, locale);
-  const lastUpdatedText =
-    quote && quote.lastUpdated > 0 ? formatDateTime(quote.lastUpdated, locale) : "—";
 
   const related = ASSET_DEFINITIONS.filter(
     (item) => item.category === asset.category && item.id !== asset.id,
@@ -179,17 +176,14 @@ export function AssetDetailPage() {
             <div className="flex items-start gap-3">
               <AssetIcon symbol={asset.symbol} category={asset.category} size="lg" />
               <div className="min-w-0">
-                <h2 className="mt-1 text-xl font-bold tracking-tight text-fg">
+                <h1 className="mt-1 text-xl font-bold tracking-tight text-fg">
                   {asset.name[locale]}
-                </h2>
+                </h1>
                 <p className="text-xs uppercase tracking-wider text-muted">
                   {asset.symbol} · {unitLabel}
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
+                <div className="mt-2">
                   <StatusBadge status={status} ageMs={age} delaySeconds={quote?.delaySeconds} />
-                  <span className="text-[11px] text-muted">
-                    {PROVIDERS[quote?.source ?? asset.primaryProvider].name}
-                  </span>
                 </div>
               </div>
             </div>
@@ -257,21 +251,6 @@ export function AssetDetailPage() {
                   : "—"
               }
             />
-            <Stat
-              label={t("asset.dataSource")}
-              value={PROVIDERS[quote?.source ?? asset.primaryProvider].name}
-            />
-            <Stat
-              label={t("asset.delay")}
-              value={
-                quote
-                  ? quote.delaySeconds > 0
-                    ? `${Math.round(quote.delaySeconds / 60)} ${t("common.minutesShort")}`
-                    : `0 ${t("common.minutesShort")}`
-                  : "—"
-              }
-            />
-            <Stat label={t("common.lastUpdate")} value={lastUpdatedText} mono={false} />
           </div>
         </div>
 
@@ -280,15 +259,20 @@ export function AssetDetailPage() {
           <p className="text-sm leading-relaxed text-muted">{asset.description[locale]}</p>
           <div className="divider my-4" />
           <dl className="space-y-2 text-xs">
-            <Row label={t("common.lastUpdate")} value={quote ? formatAge(age, locale) : "—"} />
-            <Row
-              label={t("asset.lastTick")}
-              value={quote ? formatDateTime(quote.lastUpdated, locale) : "—"}
-            />
-            <Row label={t("converter.unit")} value={unitLabel} />
             <Row
               label={t("common.source")}
               value={PROVIDERS[quote?.source ?? asset.primaryProvider].name}
+            />
+            <Row
+              label={t("asset.delay")}
+              value={
+                quote ? `${Math.round(quote.delaySeconds / 60)} ${t("common.minutesShort")}` : "—"
+              }
+            />
+            <Row label={t("converter.unit")} value={unitLabel} />
+            <Row
+              label={t("asset.lastTick")}
+              value={quote ? formatDateTime(quote.lastUpdated, locale) : "—"}
             />
           </dl>
           {history?.convertedWithFx ? (
@@ -303,7 +287,7 @@ export function AssetDetailPage() {
       <div className="card mt-4 p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-sm font-semibold text-fg">{t("asset.chart")}</h3>
+            <h2 className="text-sm font-semibold text-fg">{t("asset.chart")}</h2>
             <p className="num mt-0.5 text-[11px] text-muted">
               {history
                 ? `${history.candles.length} × ${history.interval} · ${PROVIDERS[history.source].name}`

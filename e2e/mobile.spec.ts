@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("mobile layout", () => {
   test("uses the bottom navigation and hides the sidebar", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Piyasa", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Piyasa", level: 1 })).toBeVisible();
 
     const bottomNav = page.getByRole("navigation", { name: "Ana gezinme" });
     await expect(bottomNav).toBeVisible();
@@ -16,7 +16,7 @@ test.describe("mobile layout", () => {
     await page.getByRole("button", { name: "Veri" }).first().click();
     await expect(page).toHaveURL(/\/settings$/);
     await expect(
-      page.getByRole("heading", { name: "Veri Durumu & Ayarlar", level: 2 }),
+      page.getByRole("heading", { name: "Veri Durumu & Ayarlar", level: 1 }),
     ).toBeVisible();
   });
 
@@ -26,7 +26,7 @@ test.describe("mobile layout", () => {
     await expect(card).toBeVisible();
     await card.click();
     await expect(page).toHaveURL(/\/asset\/GRAM_ALTIN$/);
-    await expect(page.getByRole("heading", { name: "Gram Altın", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Gram Altın", level: 1 })).toBeVisible();
   });
 
   test("shows the disclaimer and no horizontal overflow on small screens", async ({ page }) => {

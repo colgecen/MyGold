@@ -32,6 +32,10 @@ import { cn } from "@/lib/utils";
 
 const KEY_PROVIDERS: ProviderId[] = ["twelvedata", "goldapi", "metalsapi"];
 
+// TCMB and the mock provider need no credentials, so their "configured"
+// column should say so instead of implying an environment variable was read.
+const KEYLESS_PROVIDERS: ProviderId[] = ["tcmb", "mock"];
+
 const PROVIDER_LABEL: Record<ProviderId, string> = {
   twelvedata: "Twelve Data",
   goldapi: "GoldAPI",
@@ -93,6 +97,7 @@ export function SettingsPage() {
 
   const adminError = adminQuery.error instanceof ApiError ? adminQuery.error : null;
   const canManageKeys = adminQuery.isSuccess;
+  const tokenRequired = adminError?.status === 401 || adminToken.length > 0;
 
   const providers: ProviderHealth[] = useMemo(() => {
     if (adminQuery.data?.providers?.length) {
@@ -157,11 +162,6 @@ export function SettingsPage() {
             />
             {t("settings.refreshNow")}
           </button>
-        }
-        meta={
-          <span className={cn("badge", mode === "mock" ? "badge-demo" : "badge-live")}>
-            {mode === "mock" ? t("settings.demoMode") : t("settings.liveMode")}
-          </span>
         }
       />
 
@@ -238,59 +238,57 @@ export function SettingsPage() {
             </p>
           </section>
 
-          <section className="card p-5" aria-labelledby="settings-admin">
-            <SectionTitle>
-              <span id="settings-admin" className="flex items-center gap-2">
-                <ShieldCheck size={15} aria-hidden="true" className="text-accent" />
-                {t("settings.adminToken")}
-              </span>
-            </SectionTitle>
-            <p className="mb-3 text-xs leading-relaxed text-muted">
-              {t("settings.adminTokenHint")}
-            </p>
-            <div className="flex gap-2">
-              <input
-                type="password"
-                className="input"
-                value={tokenDraft}
-                autoComplete="off"
-                aria-label={t("settings.adminToken")}
-                onChange={(event) => setTokenDraft(event.target.value)}
-              />
-              <button
-                type="button"
-                className="btn btn-primary shrink-0 text-xs"
-                onClick={() => {
-                  setAdminToken(tokenDraft.trim());
-                  pushToast({ kind: "success", title: t("settings.tokenSaved") });
-                  void adminQuery.refetch();
-                }}
-              >
-                {t("settings.saveToken")}
-              </button>
-            </div>
-            {adminToken ? (
-              <button
-                type="button"
-                className="btn btn-ghost mt-2 px-0 text-xs text-danger"
-                onClick={() => {
-                  setAdminToken("");
-                  setTokenDraft("");
-                  pushToast({ kind: "info", title: t("settings.tokenCleared") });
-                  void adminQuery.refetch();
-                }}
-              >
-                {t("settings.clearToken")}
-              </button>
-            ) : null}
-            {adminError ? (
-              <p className="mt-3 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-[11px] leading-relaxed text-warning">
-                {adminError.code === "admin_local_only" || adminError.status === 403
-                  ? t("settings.keysLocalOnly")
-                  : adminError.message}
+          {/* The token only matters when a remote deployment enforces one.
+              Loopback installs never need it, so the card stays hidden until
+              the API actually answers 401. */}
+          {tokenRequired ? (
+            <section className="card p-5" aria-labelledby="settings-admin">
+              <SectionTitle>
+                <span id="settings-admin" className="flex items-center gap-2">
+                  <ShieldCheck size={15} aria-hidden="true" className="text-accent" />
+                  {t("settings.adminToken")}
+                </span>
+              </SectionTitle>
+              <p className="mb-3 text-xs leading-relaxed text-muted">
+                {t("settings.adminTokenHint")}
               </p>
-            ) : null}
-          </section>
+              <div className="flex gap-2">
+                <input
+                  type="password"
+                  className="input"
+                  value={tokenDraft}
+                  autoComplete="off"
+                  aria-label={t("settings.adminToken")}
+                  onChange={(event) => setTokenDraft(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className="btn btn-primary shrink-0 text-xs"
+                  onClick={() => {
+                    setAdminToken(tokenDraft.trim());
+                    pushToast({ kind: "success", title: t("settings.tokenSaved") });
+                    void adminQuery.refetch();
+                  }}
+                >
+                  {t("settings.saveToken")}
+                </button>
+              </div>
+              {adminToken ? (
+                <button
+                  type="button"
+                  className="btn btn-ghost mt-2 px-0 text-xs text-danger"
+                  onClick={() => {
+                    setAdminToken("");
+                    setTokenDraft("");
+                    pushToast({ kind: "info", title: t("settings.tokenCleared") });
+                    void adminQuery.refetch();
+                  }}
+                >
+                  {t("settings.clearToken")}
+                </button>
+              ) : null}
+            </section>
+          ) : null}
 
           <section className="card p-5" aria-labelledby="settings-reference">
             <SectionTitle>
@@ -328,13 +326,13 @@ export function SettingsPage() {
         <div className="space-y-4">
           <section className="card overflow-hidden" aria-labelledby="settings-data">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-4 py-3">
-              <h3
+              <h2
                 id="settings-data"
                 className="flex items-center gap-2 text-sm font-semibold text-fg"
               >
                 <Gauge size={15} aria-hidden="true" className="text-accent" />
                 {t("settings.dataStatus")}
-              </h3>
+              </h2>
               <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted">
                 <span
                   className={cn(
@@ -355,10 +353,6 @@ export function SettingsPage() {
                     : socket === "connecting"
                       ? t("status.connecting")
                       : t("status.connectionDown")}
-                </span>
-                <span>
-                  {t("settings.mode")}:{" "}
-                  {mode === "mock" ? t("settings.demoMode") : t("settings.liveMode")}
                 </span>
               </div>
             </div>
@@ -464,12 +458,12 @@ export function SettingsPage() {
                           <span
                             className={cn(provider.configured ? "text-positive" : "text-muted")}
                           >
-                            {provider.keySource === "ui"
-                              ? t("settings.keySourceUi")
-                              : provider.keySource === "env"
-                                ? t("settings.keySourceEnv")
-                                : provider.configured
-                                  ? t("settings.configured")
+                            {KEYLESS_PROVIDERS.includes(provider.providerId)
+                              ? t("settings.keyNotRequired")
+                              : provider.keySource === "ui"
+                                ? t("settings.keySourceUi")
+                                : provider.keySource === "env"
+                                  ? t("settings.keySourceEnv")
                                   : t("settings.notConfigured")}
                           </span>
                           {provider.maskedKey ? (
@@ -487,19 +481,22 @@ export function SettingsPage() {
           </section>
 
           <section className="card p-5" aria-labelledby="settings-keys">
-            <SectionTitle
-              action={
-                <span className="text-[11px] text-muted">
-                  {canManageKeys ? t("settings.keys") : t("settings.keysLocalOnly")}
-                </span>
-              }
-            >
+            <SectionTitle>
               <span id="settings-keys" className="flex items-center gap-2">
                 <KeyRound size={15} aria-hidden="true" className="text-accent" />
                 {t("settings.keys")}
               </span>
             </SectionTitle>
             <p className="mb-4 text-xs leading-relaxed text-muted">{t("settings.keysHint")}</p>
+            {adminError && !canManageKeys ? (
+              <p className="mb-4 rounded-lg border border-warning/30 bg-warning/10 px-3 py-2 text-[11px] leading-relaxed text-warning">
+                {adminError.status === 401
+                  ? t("settings.adminTokenRequired")
+                  : adminError.code === "admin_local_only" || adminError.status === 403
+                    ? t("settings.keysLocalOnly")
+                    : adminError.message}
+              </p>
+            ) : null}
 
             {adminQuery.isLoading ? (
               <div className="space-y-3">
@@ -556,12 +553,6 @@ export function SettingsPage() {
               <li>{t("settings.limitation3")}</li>
               <li>{t("settings.limitation4")}</li>
             </ul>
-            <p className="mt-4 border-t border-line/60 pt-3 text-xs leading-relaxed text-muted">
-              {t("settings.aboutBody")}
-            </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-muted/80">
-              {t("common.disclaimer")}
-            </p>
           </section>
         </div>
       </div>

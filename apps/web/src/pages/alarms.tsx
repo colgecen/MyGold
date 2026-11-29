@@ -218,7 +218,7 @@ export function AlarmsPage() {
 
         <div className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-line/70 px-4 py-3">
-            <h3 className="text-sm font-semibold text-fg">{t("alarms.title")}</h3>
+            <h2 className="text-sm font-semibold text-fg">{t("alarms.listTitle")}</h2>
             <span className="text-[11px] text-muted">{alarms.length}</span>
           </div>
           {sortedAlarms.length === 0 ? (

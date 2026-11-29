@@ -5,7 +5,7 @@ test.describe("diamond calculator", () => {
     page,
   }) => {
     await page.goto("/diamond");
-    await expect(page.getByRole("heading", { name: "Elmas Hesaplayıcı", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Elmas Hesaplayıcı", level: 1 })).toBeVisible();
     await expect(page.getByText("TAHMİNİ").first()).toBeVisible();
 
     await page.getByLabel("Karat").fill("2");
@@ -30,7 +30,7 @@ test.describe("diamond calculator", () => {
 test.describe("converter", () => {
   test("converts grams and karats using the live gram price", async ({ page }) => {
     await page.goto("/converter");
-    await expect(page.getByRole("heading", { name: "Dönüştürücü", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Dönüştürücü", level: 1 })).toBeVisible();
 
     await page.getByLabel("Ağırlık").fill("10");
     await page.getByLabel("Ayar", { exact: true }).selectOption("22");

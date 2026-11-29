@@ -99,11 +99,7 @@ export function DiamondPage() {
 
   return (
     <div>
-      <PageHeader
-        title={t("diamond.title")}
-        subtitle={t("diamond.subtitle")}
-        meta={<StatusBadge status="estimated" />}
-      />
+      <PageHeader title={t("diamond.title")} subtitle={t("diamond.subtitle")} />
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,380px)_1fr]">
         <form
@@ -113,7 +109,7 @@ export function DiamondPage() {
             if (!disabled) mutation.mutate(input);
           }}
         >
-          <SectionTitle>{t("diamond.carat")}</SectionTitle>
+          <SectionTitle>{t("diamond.attributes")}</SectionTitle>
           <div className="space-y-4">
             <div>
               <label htmlFor="diamond-carat" className="label mb-1.5 block">
@@ -253,7 +249,7 @@ export function DiamondPage() {
                 )}
               </div>
               <p className="text-sm font-semibold text-fg">{t("diamond.resultTitle")}</p>
-              <p className="max-w-md text-sm text-muted">{t("diamond.rangeNote")}</p>
+              <p className="max-w-md text-sm text-muted">{t("diamond.emptyHint")}</p>
             </div>
           ) : (
             <>

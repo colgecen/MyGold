@@ -20,7 +20,7 @@ test.describe("navigation and shells", () => {
   for (const screen of SCREENS) {
     test(`renders ${screen.path}`, async ({ page }) => {
       await open(page, screen.path);
-      await expect(page.getByRole("heading", { name: screen.heading, level: 2 })).toBeVisible();
+      await expect(page.getByRole("heading", { name: screen.heading, level: 1 })).toBeVisible();
       await expect(page.getByText("Yatırım tavsiyesi değildir").first()).toBeVisible();
     });
   }

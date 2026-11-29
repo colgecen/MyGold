@@ -4,7 +4,7 @@ test.describe("settings and data status", () => {
   test("shows provider health, demo mode and the diamond reference version", async ({ page }) => {
     await page.goto("/settings");
     await expect(
-      page.getByRole("heading", { name: "Veri Durumu & Ayarlar", level: 2 }),
+      page.getByRole("heading", { name: "Veri Durumu & Ayarlar", level: 1 }),
     ).toBeVisible();
     await expect(page.getByText("Demo", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("cell", { name: "Twelve Data" })).toBeVisible();
@@ -25,7 +25,7 @@ test.describe("settings and data status", () => {
     await page.getByRole("button", { name: /^(İngilizce|English)$/ }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(
-      page.getByRole("heading", { name: "Data Status & Settings", level: 2 }),
+      page.getByRole("heading", { name: "Data Status & Settings", level: 1 }),
     ).toBeVisible();
 
     await page.getByRole("button", { name: /^(Türkçe|Turkish)$/ }).click();

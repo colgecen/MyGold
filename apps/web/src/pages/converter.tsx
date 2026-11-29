@@ -37,7 +37,6 @@ export function ConverterPage() {
   const now = useNow(1000);
   const locale = useSettingsStore((state) => state.locale);
   const currency = useSettingsStore((state) => state.currency);
-  const setCurrency = useSettingsStore((state) => state.setCurrency);
   const quotes = useMarketStore((state) => state.quotes);
   const socket = useMarketStore((state) => state.socket);
 
@@ -75,17 +74,6 @@ export function ConverterPage() {
             status={status}
             ageMs={quoteAgeMs(quote, now)}
             delaySeconds={quote?.delaySeconds}
-          />
-        }
-        actions={
-          <Segmented
-            ariaLabel="Currency"
-            value={currency}
-            onChange={setCurrency}
-            options={[
-              { value: "TRY", label: "₺ TRY" },
-              { value: "USD", label: "$ USD" },
-            ]}
           />
         }
       />
@@ -259,14 +247,11 @@ export function ConverterPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-start gap-2 rounded-lg border border-line/70 bg-bg/40 p-3 text-[11px] leading-relaxed text-muted">
-                <Info size={13} className="mt-0.5 shrink-0" aria-hidden="true" />
-                <div>
-                  <p>{t("converter.rateNote")}</p>
-                  <p className="mt-1">
-                    {t("converter.ounceHint")} · {t("converter.tolaHint")}
-                  </p>
-                </div>
+              <div className="mt-4 flex items-center gap-2 rounded-lg border border-line/70 bg-bg/40 p-3 text-[11px] text-muted">
+                <Info size={13} className="shrink-0" aria-hidden="true" />
+                <p>
+                  {t("converter.ounceHint")} · {t("converter.tolaHint")}
+                </p>
               </div>
 
               <Link to={`/asset/${assetId}`} className="link mt-4 inline-block text-xs">
@@ -276,11 +261,7 @@ export function ConverterPage() {
           )}
 
           <div className="card p-5">
-            <SectionTitle
-              action={<span className="text-[11px] text-muted">{t("converter.karatNote")}</span>}
-            >
-              {t("converter.karat")}
-            </SectionTitle>
+            <SectionTitle>{t("converter.karat")}</SectionTitle>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {(Object.keys(KARAT_FACTORS) as unknown as Karat[]).map((item) => {
                 const price24 = gramPrice;

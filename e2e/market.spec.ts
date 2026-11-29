@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("market dashboard", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Piyasa", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Piyasa", level: 1 })).toBeVisible();
   });
 
   test("lists assets with prices and demo badges", async ({ page }) => {
@@ -68,14 +68,14 @@ test.describe("market dashboard", () => {
   test("opens an asset detail with a chart and history table", async ({ page }) => {
     await page.getByRole("table").getByRole("link", { name: "Gram Altın" }).click();
     await expect(page).toHaveURL(/\/asset\/GRAM_ALTIN$/);
-    await expect(page.getByRole("heading", { name: "Gram Altın", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Gram Altın", level: 1 })).toBeVisible();
     await expect(page.getByText("Fiyat grafiği")).toBeVisible();
     await expect(page.getByRole("link", { name: /Piyasaya dön/ })).toBeVisible();
   });
 
   test("switches chart type and indicators on the detail screen", async ({ page }) => {
     await page.goto("/asset/ONS_ALTIN");
-    await expect(page.getByRole("heading", { name: "Ons Altın", level: 2 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Ons Altın", level: 1 })).toBeVisible();
 
     await page
       .getByRole("group", { name: "Grafik türü" })

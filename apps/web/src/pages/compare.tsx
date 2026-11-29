@@ -220,23 +220,29 @@ export function ComparePage() {
           <div className="card p-4 sm:p-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold text-fg">{t("compare.performance")}</h3>
+                <h2 className="text-sm font-semibold text-fg">{t("compare.chartTitle")}</h2>
                 <p className="text-[11px] text-muted">{t("compare.normalizedNote")}</p>
               </div>
               <div className="flex flex-wrap gap-3">
-                {chartSeries.map((series) => (
-                  <span
-                    key={series.id}
-                    className="flex items-center gap-1.5 text-[11px] text-muted"
-                  >
+                {chartSeries.map((series) => {
+                  const last = series.points[series.points.length - 1]?.value;
+                  return (
                     <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: series.color }}
-                      aria-hidden="true"
-                    />
-                    {series.label}
-                  </span>
-                ))}
+                      key={series.id}
+                      className="flex items-center gap-1.5 text-[11px] text-muted"
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: series.color }}
+                        aria-hidden="true"
+                      />
+                      {series.label}
+                      {last != null ? (
+                        <span className="num text-fg">{formatNumber(last, locale, 1)}</span>
+                      ) : null}
+                    </span>
+                  );
+                })}
               </div>
             </div>
 
@@ -267,7 +273,7 @@ export function ComparePage() {
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <div className="card overflow-hidden">
               <div className="border-b border-line/70 px-4 py-3">
-                <h3 className="text-sm font-semibold text-fg">{t("compare.performance")}</h3>
+                <h2 className="text-sm font-semibold text-fg">{t("compare.performance")}</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[420px] text-sm">
@@ -338,7 +344,7 @@ export function ComparePage() {
 
             <div className="card overflow-hidden">
               <div className="border-b border-line/70 px-4 py-3">
-                <h3 className="text-sm font-semibold text-fg">{t("compare.correlation")}</h3>
+                <h2 className="text-sm font-semibold text-fg">{t("compare.correlation")}</h2>
                 <p className="mt-0.5 flex items-start gap-1 text-[11px] leading-relaxed text-muted">
                   <Info size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
                   {t("compare.correlationHint")}

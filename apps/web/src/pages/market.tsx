@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, Gem, Info, Search, Sparkles, Star } from "lucide-react";
+import { ChevronRight, Info, Search, Star } from "lucide-react";
 import {
   ASSET_DEFINITIONS,
   formatAge,
@@ -124,33 +124,7 @@ export function MarketPage() {
 
   return (
     <div>
-      <PageHeader
-        title={t("market.title")}
-        subtitle={t("market.subtitle")}
-        meta={
-          mode === "mock" ? (
-            <span className="badge badge-demo">{t("market.modeDemo")}</span>
-          ) : (
-            <StatusBadge
-              status={socket === "open" ? "live" : "no_connection"}
-              showDot
-              className="normal-case"
-            />
-          )
-        }
-        actions={
-          <>
-            <Link to="/diamond" className="btn text-xs">
-              <Gem size={14} aria-hidden="true" />
-              {t("nav.diamond")}
-            </Link>
-            <Link to="/compare" className="btn text-xs">
-              <Sparkles size={14} aria-hidden="true" />
-              {t("nav.compare")}
-            </Link>
-          </>
-        }
-      />
+      <PageHeader title={t("market.title")} subtitle={t("market.subtitle")} />
 
       {mode === "mock" ? (
         <div className="mb-5 flex flex-wrap items-start gap-3 rounded-xl border border-accent/30 bg-accent/8 px-3.5 py-3 text-xs text-muted">
@@ -378,7 +352,7 @@ export function MarketPage() {
       {watchedAssets.length > 0 ? (
         <div className="mt-8">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-fg">{t("nav.watchlist")}</h3>
+            <h2 className="text-sm font-semibold text-fg">{t("nav.watchlist")}</h2>
             <Link to="/watchlist" className="link inline-flex items-center gap-1 text-xs">
               {t("watchlist.edit")} <ChevronRight size={13} aria-hidden="true" />
             </Link>

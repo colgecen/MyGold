@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { CircleHelp, Languages, Palette, ShieldAlert, Wifi, WifiOff } from "lucide-react";
-import { formatClock, getAsset, isAssetId } from "@mygold/shared";
+import { formatClock } from "@mygold/shared";
 import { Logo } from "@/components/logo";
 import { ConnectionBanner } from "@/components/connection-banner";
 import { ToastViewport } from "@/components/toast-viewport";
@@ -41,14 +41,6 @@ export function AppShell() {
         : location.pathname.startsWith(path),
     [location.pathname],
   );
-
-  const activeItem = useMemo(() => NAV_ITEMS.find((item) => isActive(item.path)), [isActive]);
-
-  const assetTitle = useMemo(() => {
-    const match = /^\/asset\/([A-Z_]+)$/.exec(location.pathname);
-    if (!match?.[1] || !isAssetId(match[1])) return null;
-    return getAsset(match[1]).name[locale];
-  }, [location.pathname, locale]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -167,25 +159,6 @@ export function AppShell() {
             })}
           </nav>
         </div>
-        <div className="space-y-3 rounded-xl border border-line/70 bg-surface/50 p-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-muted">{t("settings.theme")}</span>
-            <span className="font-medium text-fg">
-              {theme === "pink"
-                ? t("settings.themePink")
-                : theme === "black"
-                  ? t("settings.themeBlack")
-                  : t("settings.themeWhite")}
-            </span>
-          </div>
-          <div className="flex items-center justify-between text-xs">
-            <span className="text-muted">{t("common.serverTime")}</span>
-            <span className="num font-medium text-fg">
-              {formatClock(new Date(serverTime || now), locale)}
-            </span>
-          </div>
-          <p className="text-[10px] leading-relaxed text-muted/80">{t("common.disclaimerShort")}</p>
-        </div>
       </aside>
 
       <div className="lg:pl-64">
@@ -194,14 +167,7 @@ export function AppShell() {
             <div className="lg:hidden">
               <Logo compact />
             </div>
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate text-sm font-semibold tracking-tight text-fg lg:text-base">
-                {assetTitle ?? (activeItem ? t(activeItem.labelKey) : t("common.appName"))}
-              </h1>
-              <p className="hidden truncate text-xs text-muted sm:block">
-                {t("common.tagline")} · MyGold
-              </p>
-            </div>
+            <div className="flex-1" />
 
             <div
               className={cn(
@@ -275,8 +241,6 @@ export function AppShell() {
                 <p className="font-medium text-fg">{t("common.notInvestmentAdvice")}</p>
                 <p className="max-w-4xl leading-relaxed">{t("common.disclaimer")}</p>
                 <p className="num text-[11px] text-muted/70">
-                  MyGold v0.1.0 ·{" "}
-                  {mode === "mock" ? t("settings.demoMode") : t("settings.liveMode")} ·{" "}
                   {t("common.serverTime")}: {formatClock(new Date(serverTime || now), locale)}
                 </p>
               </div>
