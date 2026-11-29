@@ -16,7 +16,7 @@ import {
 import { PageHeader, SectionTitle } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
 import { Segmented } from "@/components/segmented";
-import { EmptyState, NoConnectionState } from "@/components/states";
+import { EmptyState, NoConnectionState, SkeletonLine } from "@/components/states";
 import { useMarketStore, effectiveStatus, quoteAgeMs } from "@/stores/market";
 import { useSettingsStore } from "@/stores/settings";
 import { useNow } from "@/hooks/use-now";
@@ -204,6 +204,12 @@ export function ConverterPage() {
             <div className="card">
               {socket === "closed" ? (
                 <NoConnectionState />
+              ) : socket === "connecting" ? (
+                <div className="space-y-3 p-5" aria-busy="true">
+                  <SkeletonLine className="h-3 w-20" />
+                  <SkeletonLine className="h-9 w-48" />
+                  <SkeletonLine className="h-3 w-32" />
+                </div>
               ) : (
                 <EmptyState
                   title={t("converter.priceUnavailable")}
