@@ -35,6 +35,18 @@ export function CardSkeleton({ className }: { className?: string }) {
   );
 }
 
+/** Route-level fallback while a lazily loaded screen chunk downloads. */
+export function PageSkeleton() {
+  return (
+    <div className="space-y-4" aria-busy="true">
+      <SkeletonLine className="h-7 w-48" />
+      <SkeletonLine className="h-3 w-72" />
+      <CardSkeleton />
+      <CardSkeleton />
+    </div>
+  );
+}
+
 export function EmptyState({
   title,
   description,
