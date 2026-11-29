@@ -9,43 +9,37 @@ permissions:
   contents: write
 
 jobs:
-  appimage:
-    name: Build & publish AppImage
+  release:
+    name: Build and attach artifacts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install system dependencies
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify
         run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libsoup-3.0-dev libjavascriptcoregtk-4.1-dev libssl-dev libcurl4-openssl-dev nlohmann-json3-dev librsvg2-dev cmake pkg-config build-essential patchelf
+          npm run typecheck
+          npm run lint
+          npm test
+          npm run build
 
-      - name: Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - name: Package web bundle
+        run: tar -czf mygold-web-${{ github.ref_name }}.tar.gz -C apps/web/dist .
 
-      - name: Cache cargo
-        uses: actions/cache@v4
+      - name: Package API
+        run: tar -czf mygold-api-${{ github.ref_name }}.tar.gz -C apps/api/dist .
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
         with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            target
-          key: release-${{ hashFiles('src-tauri/Cargo.toml') }}
-          restore-keys: release-
-
-      - name: Build and publish AppImage
-        uses: tauri-apps/tauri-action@v0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          projectPath: src-tauri
-          tagName: ${{ github.ref_name }}
-          releaseName: "CyberFinanceTerminal ${{ github.ref_name }}"
-          releaseBody: |
-            RAM-only cyber-finance desktop terminal (Tauri + C++20 core, vanilla JS UI).
-
-            Linux AppImage bundle — no data is ever written to disk.
-          releaseDraft: false
-          prerelease: false
-          args: --bundles appimage --release
-          publishAppimage: true
+          files: |
+            mygold-web-${{ github.ref_name }}.tar.gz
+            mygold-api-${{ github.ref_name }}.tar.gz
+          generate_release_notes: true

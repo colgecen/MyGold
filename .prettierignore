@@ -1,0 +1,14 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+package-lock.json
+
+# Legacy Tauri/C++ prototype, kept for reference only.
+frontend
+src-cpp
+src-tauri
+target
+flatpak
+*.md
