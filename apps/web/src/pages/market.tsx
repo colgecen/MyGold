@@ -122,8 +122,8 @@ export function MarketPage() {
       <PageHeader title={t("market.title")} subtitle={t("market.subtitle")} />
 
       {mode === "mock" ? (
-        <div className="mb-5 flex flex-wrap items-start gap-3 rounded-xl border border-accent/30 bg-accent/8 px-3.5 py-3 text-xs text-muted">
-          <Info size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface px-3.5 py-2.5 text-xs text-muted">
+          <Info size={14} className="shrink-0 text-muted" aria-hidden="true" />
           <p className="min-w-0 flex-1 leading-relaxed">{t("market.modeDemoHint")}</p>
           <Link to="/settings" className="link shrink-0 font-medium">
             {t("settings.keys")} →

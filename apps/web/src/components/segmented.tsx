@@ -45,7 +45,7 @@ export function Segmented<T extends string | number>({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md font-medium transition disabled:opacity-40",
               size === "sm" ? "px-2 py-1 text-[11px]" : "px-2.5 py-1.5 text-xs",
-              active ? "bg-accent text-[rgb(var(--bg))] shadow-sm" : "text-muted hover:text-fg",
+              active ? "bg-raised text-fg ring-1 ring-line" : "text-muted hover:text-fg",
             )}
           >
             {option.icon}

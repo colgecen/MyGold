@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Gem, Info, Loader2, Sparkles } from "lucide-react";
+import { Gem, Info, Loader2 } from "lucide-react";
 import {
   DIAMOND_CERTIFICATES,
   DIAMOND_CLARITIES,
@@ -215,7 +215,7 @@ export function DiamondPage() {
               {mutation.isPending ? (
                 <Loader2 size={15} className="animate-spin" aria-hidden="true" />
               ) : (
-                <Sparkles size={15} aria-hidden="true" />
+                <Gem size={15} aria-hidden="true" />
               )}
               {mutation.isPending ? t("diamond.estimating") : t("diamond.estimate")}
             </button>

@@ -36,7 +36,7 @@ export function ToastViewport() {
           <div
             key={toast.id}
             className={cn(
-              "pointer-events-auto flex items-start gap-3 rounded-lg border bg-surface/95 px-3 py-2.5 shadow-xl backdrop-blur",
+              "pointer-events-auto flex items-start gap-3 rounded-lg border bg-surface px-3 py-2.5 shadow-lg",
               TONES[toast.kind],
             )}
             role={toast.kind === "error" ? "alert" : "status"}

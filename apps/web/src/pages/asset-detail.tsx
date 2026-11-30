@@ -308,7 +308,9 @@ export function AssetDetailPage() {
                   aria-pressed={range === item}
                   className={cn(
                     "rounded-md px-2 py-1 text-[11px] font-medium transition",
-                    range === item ? "bg-accent text-[rgb(var(--bg))]" : "text-muted hover:text-fg",
+                    range === item
+                      ? "bg-raised text-fg ring-1 ring-line"
+                      : "text-muted hover:text-fg",
                   )}
                 >
                   {item}

@@ -673,7 +673,7 @@ function KeyRow({
         />
         <button
           type="button"
-          className="btn btn-primary text-xs"
+          className="btn text-xs"
           disabled={!canManage || busy != null || draft.trim().length < 8}
           onClick={() => void run("save")}
         >

@@ -44,7 +44,7 @@ test.describe("market dashboard", () => {
 
     await page
       .getByRole("group", { name: "Para birimi" })
-      .getByRole("button", { name: "$" })
+      .getByRole("button", { name: "USD" })
       .click();
     await expect(firstPrice).toContainText("$");
   });

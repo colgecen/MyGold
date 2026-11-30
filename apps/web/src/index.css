@@ -79,17 +79,6 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(900px 480px at 8% -10%, rgb(var(--glow) / 0.13), transparent 60%),
-    radial-gradient(720px 420px at 96% 0%, rgb(var(--gold) / 0.08), transparent 62%);
-  z-index: 0;
-}
-
 ::selection {
   background: rgb(var(--accent) / 0.35);
   color: rgb(var(--fg));
@@ -137,12 +126,13 @@ body::before {
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-surface/85 backdrop-blur-sm;
-    box-shadow: 0 18px 42px -30px rgb(var(--fg) / 0.55);
+    /* Relative keeps wide scroll areas inside the card from widening the
+       mobile layout viewport. */
+    @apply relative rounded-xl border border-line bg-surface;
   }
 
   .card-raised {
-    @apply rounded-xl border border-line bg-raised/70;
+    @apply rounded-lg border border-line bg-raised;
   }
 
   .label {
@@ -185,7 +175,7 @@ body::before {
   }
 
   .chip-active {
-    @apply border-accent/60 bg-accent/15 text-fg;
+    @apply border-accent/40 bg-accent/10 text-fg;
   }
 
   .table-row {
@@ -218,7 +208,7 @@ body::before {
   }
 
   .badge-demo {
-    @apply bg-accent/15 text-accent;
+    @apply bg-line/50 text-muted;
   }
 
   .badge-unavailable {

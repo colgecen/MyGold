@@ -38,7 +38,7 @@ const DOT: Record<DisplayStatus, string> = {
   live: "bg-positive live-dot",
   delayed: "bg-warning",
   stale: "bg-danger",
-  demo: "bg-accent",
+  demo: "bg-muted",
   estimated: "bg-info",
   unavailable: "bg-muted",
   no_connection: "bg-danger",

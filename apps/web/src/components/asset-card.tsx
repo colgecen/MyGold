@@ -45,7 +45,7 @@ export function AssetCard({
     <div className="card group relative overflow-hidden p-4 transition hover:border-accent/40">
       <Link
         to={`/asset/${asset.id}`}
-        className="absolute inset-0 z-0 rounded-2xl"
+        className="absolute inset-0 z-0 rounded-xl"
         aria-label={`${asset.name[locale]} — ${t("market.openDetail")}`}
       />
       <div className="pointer-events-none relative z-10">
