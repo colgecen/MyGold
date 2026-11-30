@@ -27,7 +27,7 @@ test.describe("navigation and shells", () => {
 
   test("shows the demo banner instead of a live label", async ({ page }) => {
     await open(page, "/");
-    await expect(page.getByText("Demo modu").first()).toBeVisible();
+    await expect(page.getByText("Sağlayıcı anahtarı yok").first()).toBeVisible();
     await expect(page.getByText("CANLI", { exact: true })).toHaveCount(0);
   });
 

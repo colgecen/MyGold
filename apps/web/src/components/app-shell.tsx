@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { CircleHelp, Languages, Palette, ShieldAlert, Wifi, WifiOff } from "lucide-react";
+import { CircleHelp, Languages, Palette, ShieldAlert } from "lucide-react";
 import { formatClock } from "@mygold/shared";
 import { Logo } from "@/components/logo";
 import { ConnectionBanner } from "@/components/connection-banner";
@@ -110,12 +110,14 @@ export function AppShell() {
 
   const connected = socket === "open";
   const statusLabel = connected
-    ? mode === "mock"
-      ? t("market.modeDemo")
-      : t("status.connectionLive")
+    ? t("status.connectionLive")
     : socket === "connecting"
       ? t("status.connecting")
       : t("status.connectionDown");
+  // Demo mode already shows on the market banner and on every quote badge;
+  // repeating it in the header just adds noise. Connection failures still
+  // surface here in every mode.
+  const showStatus = connected ? mode === "live" : true;
 
   return (
     <div className="relative z-10 min-h-screen">
@@ -126,7 +128,7 @@ export function AppShell() {
         {t("common.skipToContent")}
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line/70 bg-bg/70 px-4 py-5 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line/70 bg-bg px-4 py-5 lg:flex">
         <Logo />
         <div className="mt-8 flex-1">
           <p className="label mb-3 px-2">{t("nav.main")}</p>
@@ -143,8 +145,8 @@ export function AppShell() {
                   className={cn(
                     "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition",
                     active
-                      ? "border border-accent/30 bg-accent/12 text-fg"
-                      : "border border-transparent text-muted hover:bg-raised/70 hover:text-fg",
+                      ? "border border-line bg-raised text-fg"
+                      : "border border-transparent text-muted hover:bg-raised/60 hover:text-fg",
                   )}
                 >
                   <Icon
@@ -162,32 +164,29 @@ export function AppShell() {
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 border-b border-line/60 bg-bg/80 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-line/60 bg-bg">
           <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center gap-3 px-4 lg:px-8">
             <div className="lg:hidden">
               <Logo compact />
             </div>
             <div className="flex-1" />
 
-            <div
-              className={cn(
-                "hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium sm:flex",
-                connected
-                  ? "border-positive/30 bg-positive/10 text-positive"
-                  : socket === "connecting"
-                    ? "border-info/30 bg-info/10 text-info"
-                    : "border-danger/40 bg-danger/10 text-danger",
-              )}
-              role="status"
-              aria-live="polite"
-            >
-              {connected ? (
-                <Wifi size={12} aria-hidden="true" />
-              ) : (
-                <WifiOff size={12} aria-hidden="true" />
-              )}
-              {statusLabel}
-            </div>
+            {showStatus ? (
+              <div
+                className="hidden items-center gap-1.5 text-[11px] font-medium sm:flex"
+                role="status"
+                aria-live="polite"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full",
+                    connected ? "bg-positive" : socket === "connecting" ? "bg-info" : "bg-danger",
+                  )}
+                />
+                <span className="text-muted">{statusLabel}</span>
+              </div>
+            ) : null}
 
             <Segmented
               ariaLabel={t("settings.currency")}
@@ -195,8 +194,8 @@ export function AppShell() {
               value={currency}
               onChange={setCurrency}
               options={[
-                { value: "TRY", label: "₺" },
-                { value: "USD", label: "$" },
+                { value: "TRY", label: "TL" },
+                { value: "USD", label: "USD" },
               ]}
               className="hidden sm:inline-flex"
             />
@@ -251,7 +250,7 @@ export function AppShell() {
 
       <nav
         aria-label={t("nav.main")}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-bg pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
         <div className="mx-auto grid max-w-2xl grid-cols-7">
           {NAV_ITEMS.map((item) => {
