@@ -2,6 +2,7 @@
   "name": "@mygold/desktop",
   "version": "0.2.0",
   "private": true,
+  "license": "MIT",
   "description": "MyGold desktop shell (Electron + embedded local API)",
   "main": "main.cjs",
   "scripts": {

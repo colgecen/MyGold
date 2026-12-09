@@ -46,3 +46,7 @@ apps/api/data/master.key
 # Tests
 playwright-report/
 test-results/
+
+# Python
+__pycache__/
+*.pyc

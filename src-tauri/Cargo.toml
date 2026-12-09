@@ -1,6 +1,7 @@
 [package]
 name = "cyber-finance-terminal"
 version = "0.1.0"
+license = "MIT"
 description = "Futuristic Cyber-Finance Terminal"
 edition = "2021"
 rust-version = "1.77"
