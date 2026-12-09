@@ -3,14 +3,14 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - "v*.*.*"
 
 permissions:
   contents: write
 
 jobs:
-  release:
-    name: Build and attach artifacts
+  build-x86_64:
+    name: Linux x86_64 assets
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,6 +20,11 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm unzip
+
       - name: Install dependencies
         run: npm ci
 
@@ -28,18 +33,94 @@ jobs:
           npm run typecheck
           npm run lint
           npm test
-          npm run build
 
-      - name: Package web bundle
-        run: tar -czf mygold-web-${{ github.ref_name }}.tar.gz -C apps/web/dist .
+      - name: Build x86_64 and cross-built aarch64 assets
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          export VERSION="${VERSION#v}"
+          ./mygold --build linux "appimage targz rpm" x86_64
+          ./mygold --build linux "appimage targz" aarch64
 
-      - name: Package API
-        run: tar -czf mygold-api-${{ github.ref_name }}.tar.gz -C apps/api/dist .
+      - name: Upload assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: mygold-linux-x86_64
+          path: |
+            build/dist/mygold-*-x86_64.AppImage
+            build/dist/mygold-*-x86_64.tar.gz
+            build/dist/mygold-*-x86_64.rpm
+            build/dist/mygold-*-aarch64.AppImage
+            build/dist/mygold-*-aarch64.tar.gz
+          if-no-files-found: error
+
+  build-aarch64-rpm:
+    name: Linux aarch64 RPM
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm unzip
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build aarch64 RPM
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          export VERSION="${VERSION#v}"
+          ./mygold --build linux rpm aarch64
+
+      - name: Upload assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: mygold-linux-aarch64-rpm
+          path: build/dist/mygold-*-aarch64.rpm
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    runs-on: ubuntu-latest
+    needs: [build-x86_64, build-aarch64-rpm]
+    steps:
+      - name: Download assets
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mygold-*
+          merge-multiple: true
+          path: build/dist
+
+      - name: Generate checksums
+        run: |
+          cd build/dist
+          sha256sum mygold-*.AppImage mygold-*.tar.gz mygold-*.rpm > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            mygold-web-${{ github.ref_name }}.tar.gz
-            mygold-api-${{ github.ref_name }}.tar.gz
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            "build/dist/mygold-${VERSION}-linux-x86_64.AppImage" \
+            "build/dist/mygold-${VERSION}-linux-aarch64.AppImage" \
+            "build/dist/mygold-${VERSION}-linux-x86_64.tar.gz" \
+            "build/dist/mygold-${VERSION}-linux-aarch64.tar.gz" \
+            "build/dist/mygold-${VERSION}-linux-x86_64.rpm" \
+            "build/dist/mygold-${VERSION}-linux-aarch64.rpm" \
+            "build/dist/SHA256SUMS" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            $prerelease
